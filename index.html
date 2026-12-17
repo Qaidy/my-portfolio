@@ -49,8 +49,8 @@
         }
 
         img { max-width: 100%; height: auto; }
-        .content-wrap, .opencode-card, .project-info-pane, .exp-item { min-width: 0; }
-        .hero-title, .hero-desc, .project-summary, .bracket-text { overflow-wrap: anywhere; }
+        .content-wrap, .opencode-card, .exp-item { min-width: 0; }
+        .hero-title, .hero-desc, .bracket-text { overflow-wrap: anywhere; }
 
         a { color: inherit; text-decoration: none; transition: color 0.15s ease; }
 
@@ -471,7 +471,7 @@
         .tech-icon-item i, .tech-icon-item svg { font-size: 18px; width: 18px; height: 18px; fill: currentColor; }
         .tech-icon-item:hover { color: #ffffff; }
 
-        .hero-subcaption { font-size: 13px; color: var(--text-muted); margin-bottom: 34px; }
+
 
         .pricing-cards-grid {
             display: grid;
@@ -520,6 +520,167 @@
         }
         .card-bullets li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.55; }
         .card-bullets .bullet-icon { color: var(--text-muted); flex-shrink: 0; user-select: none; }
+
+        /* Overview layout */
+        .ov-announce {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-card);
+            padding: 9px 14px;
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .ov-hero {
+            margin-bottom: 26px;
+        }
+        .ov-kicker {
+            font-size: 11.5px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+        }
+        .ov-hero .hero-title { margin-bottom: 18px; }
+        .ov-hero .hero-desc { margin-bottom: 24px; max-width: 600px; }
+
+        .ov-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+        .ov-cta .btn-white {
+            width: auto;
+            margin-top: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .ov-cta .btn-secondary { padding: 12px 16px; font-size: 13px; }
+
+        .ov-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border: 1px solid var(--border-subtle);
+            background-color: var(--bg-card);
+            margin-bottom: 26px;
+        }
+        .ov-stat {
+            padding: 16px 18px;
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: background-color 0.15s ease;
+        }
+        .ov-stat:last-child { border-right: none; }
+        .ov-stat:hover { background-color: var(--bg-card-hover); }
+        .ov-stat-num {
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+        .ov-stat-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            line-height: 1.5;
+        }
+
+        .ov-tech {
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 20px;
+            margin-bottom: 8px;
+        }
+        .ov-label {
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .ov-tech .tech-logos-row { margin-bottom: 0; gap: 10px 20px; }
+
+        #page-overview .content-wrap {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .ov-featured {
+            margin-top: auto;
+            padding-top: 36px;
+        }
+        .ov-featured-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .ov-featured-head .ov-label { margin-bottom: 0; }
+        .ov-more {
+            background: none;
+            border: none;
+            padding: 0;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 11.5px;
+            cursor: pointer;
+            transition: color 0.15s ease;
+        }
+        .ov-more:hover { color: #ffffff; }
+        .ov-project-list { border-top: 1px solid var(--border-subtle); }
+        .ov-project-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 13px 4px;
+            border-bottom: 1px solid var(--border-subtle);
+            transition: background-color 0.15s ease, padding-left 0.15s ease;
+        }
+        .ov-project-row:hover { background-color: var(--bg-card); padding-left: 10px; }
+        .ov-project-index { font-size: 11px; color: var(--text-muted); width: 22px; flex-shrink: 0; }
+        .ov-project-body {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .ov-project-name {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ov-project-name i { color: var(--text-muted); font-size: 12px; }
+        .ov-project-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .ov-project-tags {
+            font-size: 11px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        .ov-project-arrow {
+            color: var(--text-muted);
+            font-size: 11px;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, color 0.15s ease;
+        }
+        .ov-project-row:hover .ov-project-arrow { color: #ffffff; transform: translateX(3px); }
 
         /* Buttons */
         .btn-white {
@@ -637,7 +798,7 @@
             background-color: var(--btn-white);
             color: var(--btn-text);
             font-family: var(--font-mono);
-            font-weight: 600;
+            font-weight: 600; 
             font-size: 13px;
             padding: 11px 22px;
             border: none;
@@ -649,79 +810,6 @@
         .subscribe-btn:hover { opacity: 0.9; }
 
         /* Projects */
-        .project-tabs {
-            display: flex;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-            scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
-            gap: 8px;
-            margin-bottom: 24px;
-            border-bottom: 1px solid var(--border-subtle);
-            padding-bottom: 14px;
-        }
-        .project-tabs::-webkit-scrollbar { display: none; }
-
-        .project-tab {
-            font-size: 13px;
-            padding: 7px 14px;
-            color: var(--text-secondary);
-            cursor: pointer;
-            border: 1px solid transparent;
-            border-radius: 2px;
-            transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-            white-space: nowrap;
-            flex-shrink: 0;
-            touch-action: manipulation;
-        }
-        .project-tab:hover { color: var(--text-primary); border-color: var(--border-subtle); }
-        .project-tab.active { color: #ffffff; background-color: var(--bg-card); border-color: var(--border-bright); }
-
-        .project-display {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: 28px;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            padding: 24px;
-            margin-top: 12px;
-        }
-
-        .project-img-wrapper {
-            background: #0d0c0c;
-            border: 1px solid var(--border-subtle);
-            border-radius: 2px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            aspect-ratio: 16 / 10;
-            position: relative;
-            cursor: zoom-in;
-        }
-        .project-img-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.3s ease;
-        }
-
-        .project-info-pane { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
-        .project-badge-num { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-        .project-title { font-size: 26px; font-weight: 700; color: #ffffff; margin-bottom: 12px; letter-spacing: -0.02em; }
-        .project-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
-        .project-tag {
-            font-size: 11.5px;
-            background-color: #1f1e1c;
-            border: 1px solid var(--border-bright);
-            color: var(--text-secondary);
-            padding: 3px 8px;
-            border-radius: 2px;
-        }
-        .project-summary { font-size: 13.5px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 4px; }
-        .project-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-
         .project-footer-row {
             margin-top: 24px;
             display: flex;
@@ -732,6 +820,169 @@
             font-size: 12px;
             color: var(--text-muted);
         }
+
+        /* Full GitHub repository archive */
+        .repo-section {
+            margin-top: 46px;
+            padding-top: 30px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .repo-section.flush {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+        .repo-section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .repo-section-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+            margin-bottom: 6px;
+        }
+        .repo-section-title span {
+            color: var(--text-muted);
+            font-weight: 400;
+            font-size: 12px;
+            margin-left: 6px;
+        }
+        .repo-section-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            max-width: 560px;
+        }
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 12px;
+        }
+        .repo-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+        }
+        .repo-card:hover {
+            border-color: var(--border-bright);
+            background-color: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+        .repo-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .repo-name {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-wrap: anywhere;
+            line-height: 1.4;
+        }
+        .repo-name i { color: var(--text-muted); font-size: 14px; flex-shrink: 0; }
+        .repo-seq { font-size: 10.5px; color: var(--text-muted); flex-shrink: 0; padding-top: 2px; }
+        .repo-desc {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            flex: 1;
+        }
+        .repo-meta { display: flex; flex-wrap: wrap; gap: 6px; }
+        .repo-pill {
+            font-size: 10.5px;
+            color: var(--text-secondary);
+            background-color: #1f1e1c;
+            border: 1px solid var(--border-bright);
+            padding: 2px 7px;
+            border-radius: 2px;
+            white-space: nowrap;
+        }
+        .repo-lang { display: inline-flex; align-items: center; gap: 6px; }
+        .repo-lang-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .repo-card-links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
+        .repo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-bright);
+            padding: 5px 10px;
+            border-radius: 2px;
+            transition: color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+        }
+        .repo-link:hover { color: #ffffff; border-color: #ffffff; }
+        .repo-link.primary {
+            background-color: var(--btn-white);
+            border-color: var(--btn-white);
+            color: var(--btn-text);
+            font-weight: 600;
+        }
+        .repo-link.primary:hover { opacity: 0.9; color: var(--btn-text); }
+
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+        }
+        .cert-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            transition: border-color 0.15s ease;
+        }
+        .cert-card:hover { border-color: var(--border-bright); }
+        .cert-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .cert-title { font-size: 13.5px; font-weight: 600; color: #ffffff; line-height: 1.5; }
+        .cert-badge {
+            font-size: 10px;
+            color: var(--text-secondary);
+            background-color: #1f1e1c;
+            border: 1px solid var(--border-bright);
+            padding: 2px 7px;
+            border-radius: 2px;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        .cert-badge.gold { color: #d9b45b; background-color: #241f12; border-color: #4a3d1e; }
+        .cert-issuer {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .cert-issuer i { color: var(--text-muted); font-size: 11px; }
 
         /* Experience */
         .exp-item {
@@ -866,7 +1117,6 @@
             .exp-photo-card:hover img { transform: scale(1.05); }
             .exp-photo-card:hover .exp-photo-overlay { opacity: 1; }
             .exp-photo-card:hover .exp-photo-badge { color: #ffffff; border-color: var(--border-bright); }
-            .project-img-wrapper:hover img { transform: scale(1.02); }
         }
 
         /* Skills */
@@ -1075,7 +1325,6 @@
                 padding: 24px 18px 40px;
             }
             .pricing-cards-grid { grid-template-columns: 1fr; }
-            .project-display { grid-template-columns: 1fr; padding: 18px; gap: 20px; }
             .opencode-card { min-height: auto; }
         }
 
@@ -1103,8 +1352,19 @@
             .opencode-card { padding: 20px; }
             .card-price { font-size: 28px; }
 
-            .project-title { font-size: 22px; }
-            .project-actions .btn-secondary { flex: 1; justify-content: center; }
+            .ov-stats { grid-template-columns: 1fr 1fr; }
+            .ov-stat { padding: 14px 16px; }
+            .ov-stat:nth-child(2) { border-right: none; }
+            .ov-stat:nth-child(1), .ov-stat:nth-child(2) { border-bottom: 1px solid var(--border-subtle); }
+            .ov-cta .btn-white, .ov-cta .btn-secondary { flex: 1 1 auto; justify-content: center; }
+
+            #page-overview .content-wrap { display: block; }
+            .ov-featured { padding-top: 30px; }
+            .ov-project-row { gap: 12px; padding: 12px 2px; }
+            .ov-project-tags { display: none; }
+
+            .repo-grid, .cert-grid { grid-template-columns: 1fr; }
+            .repo-card { padding: 16px; }
 
             .exp-header { flex-direction: column; align-items: flex-start; gap: 2px; }
             .exp-gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -1122,6 +1382,8 @@
         @media (max-width: 380px) {
             .page-btn { padding: 8px 7px; }
             .hero-title { letter-spacing: -0.02em; }
+            .ov-cta { flex-direction: column; align-items: stretch; }
+            .ov-cta .btn-white, .ov-cta .btn-secondary { width: 100%; }
             .exp-gallery-grid { grid-template-columns: 1fr 1fr; gap: 6px; }
             .exp-docs-toggle .toggle-count { display: none; }
             .skills-grid { grid-template-columns: 1fr 1fr; }
@@ -1262,72 +1524,79 @@
             <!-- PAGE 1: OVERVIEW -->
             <section class="page-view active" id="page-overview">
                 <div class="content-wrap">
-                    <div class="announcement-bar">
+                    <div class="ov-announce">
                         <span class="badge-new">Status</span>
+                        <span class="status-dot"></span>
                         <span>Available for freelance contracts &amp; full-time software engineering roles.</span>
                     </div>
 
-                    <h1 class="hero-title">
-                        Building full-stack websites &amp;<br>clean systems
-                    </h1>
+                    <div class="ov-hero">
+                        <div class="ov-kicker">// Full-Stack Web &amp; Mobile Developer</div>
 
-                    <p class="hero-desc">
-                        Hi, I'm Qaidy Rasyid Hidayat. A full-stack web developer building high-performance websites and scalable applications. Focused on intuitive user experiences, robust backend architectures, and clean code.
-                    </p>
+                        <h1 class="hero-title">
+                            Building full-stack websites &amp;<br>clean systems
+                        </h1>
 
-                    <div class="tech-logos-row">
-                        <span class="tech-icon-item" title="Flutter"><i class="fa-brands fa-flutter"></i> Flutter</span>
-                        <span class="tech-icon-item" title="Dart"><i class="fa-solid fa-code"></i> Dart</span>
-                        <span class="tech-icon-item" title="Laravel"><i class="fa-brands fa-laravel"></i> Laravel</span>
-                        <span class="tech-icon-item" title="PHP"><i class="fa-brands fa-php"></i> PHP</span>
-                        <span class="tech-icon-item" title="Supabase"><i class="fa-solid fa-bolt"></i> Supabase</span>
-                        <span class="tech-icon-item" title="Tailwind CSS"><i class="fa-solid fa-wind"></i> Tailwind</span>
-                        <span class="tech-icon-item" title="JavaScript"><i class="fa-brands fa-js"></i> JavaScript</span>
-                        <span class="tech-icon-item" title="MySQL"><i class="fa-solid fa-database"></i> MySQL</span>
-                        <span class="tech-icon-item" title="GitHub"><i class="fa-brands fa-github"></i> GitHub</span>
-                    </div>
+                        <p class="hero-desc">
+                            Hi, I'm Qaidy Rasyid Hidayat — a full-stack web developer from Indonesia building high-performance websites, cross-platform mobile apps, and clean, scalable systems.
+                        </p>
 
-                    <p class="hero-subcaption">
-                        Based in Indonesia. Open for remote contracts, engineering teams, and collaborations.
-                    </p>
-
-                    <div class="pricing-cards-grid">
-                        <div class="opencode-card">
-                            <div class="card-top">
-                                <div class="card-category">Domain // 01</div>
-                                <div class="card-price-row">
-                                    <span class="card-price">Mobile</span>
-                                    <span class="card-price-unit">Cross-Platform Systems</span>
-                                </div>
-                                <ul class="card-bullets">
-                                    <li><span class="bullet-icon">▪</span> Fluid 60fps animations and intuitive native-feel user flows</li>
-                                    <li><span class="bullet-icon">▪</span> Clean state management, offline-first caching &amp; storage</li>
-                                    <li><span class="bullet-icon">▪</span> Real-time cloud sync, RESTful APIs &amp; device hardware features</li>
-                                    <li><span class="bullet-icon">▪</span> Production builds packaged and tested for real users</li>
-                                </ul>
-                            </div>
-                            <button class="btn-white" onclick="switchPage('projects', 3)">
-                                Explore Mobile Works
+                        <div class="ov-cta">
+                            <button class="btn-white" onclick="switchPage('projects')">
+                                <i class="fa-solid fa-folder-open"></i> View All Projects
+                            </button>
+                            <a class="btn-secondary" href="assets/CV_Qaidy_Rasyid_Hidayat.pdf" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-file-pdf"></i> Download CV
+                            </a>
+                            <button class="btn-secondary" onclick="switchPage('faq')">
+                                <i class="fa-solid fa-envelope"></i> Let's Talk
                             </button>
                         </div>
+                    </div>
 
-                        <div class="opencode-card">
-                            <div class="card-top">
-                                <div class="card-category">Domain // 02</div>
-                                <div class="card-price-row">
-                                    <span class="card-price">Web</span>
-                                    <span class="card-price-unit">Full-Stack Architecture</span>
-                                </div>
-                                <ul class="card-bullets">
-                                    <li><span class="bullet-icon">+</span> Robust server-side logic and high-throughput REST APIs</li>
-                                    <li><span class="bullet-icon">+</span> Relational databases, real-time channels &amp; secure authentication</li>
-                                    <li><span class="bullet-icon">+</span> Responsive, accessible layouts crafted for all screen sizes</li>
-                                    <li><span class="bullet-icon">+</span> Structured, maintainable codebases built with zero bloat</li>
-                                </ul>
-                            </div>
-                            <button class="btn-white" onclick="switchPage('projects', 0)">
-                                Explore Web Works
+                    <div class="ov-stats">
+                        <div class="ov-stat">
+                            <span class="ov-stat-num">18</span>
+                            <span class="ov-stat-label">Public Repositories</span>
+                        </div>
+                        <div class="ov-stat">
+                            <span class="ov-stat-num">03</span>
+                            <span class="ov-stat-label">Schools &mdash; IT Trainer</span>
+                        </div>
+                        <div class="ov-stat">
+                            <span class="ov-stat-num">06</span>
+                            <span class="ov-stat-label">Certifications</span>
+                        </div>
+                        <div class="ov-stat">
+                            <span class="ov-stat-num">02</span>
+                            <span class="ov-stat-label">Platforms &mdash; Web &amp; Mobile</span>
+                        </div>
+                    </div>
+
+                    <div class="ov-tech">
+                        <div class="ov-label">// Core Stack</div>
+                        <div class="tech-logos-row">
+                            <span class="tech-icon-item" title="Flutter"><i class="fa-brands fa-flutter"></i> Flutter</span>
+                            <span class="tech-icon-item" title="Dart"><i class="fa-solid fa-code"></i> Dart</span>
+                            <span class="tech-icon-item" title="Laravel"><i class="fa-brands fa-laravel"></i> Laravel</span>
+                            <span class="tech-icon-item" title="PHP"><i class="fa-brands fa-php"></i> PHP</span>
+                            <span class="tech-icon-item" title="Supabase"><i class="fa-solid fa-bolt"></i> Supabase</span>
+                            <span class="tech-icon-item" title="Tailwind CSS"><i class="fa-solid fa-wind"></i> Tailwind</span>
+                            <span class="tech-icon-item" title="JavaScript"><i class="fa-brands fa-js"></i> JavaScript</span>
+                            <span class="tech-icon-item" title="MySQL"><i class="fa-solid fa-database"></i> MySQL</span>
+                            <span class="tech-icon-item" title="GitHub"><i class="fa-brands fa-github"></i> GitHub</span>
+                        </div>
+                    </div>
+
+                    <div class="ov-featured">
+                        <div class="ov-featured-head">
+                            <div class="ov-label">// Featured Projects</div>
+                            <button type="button" class="ov-more" onclick="switchPage('projects')">
+                                View all <span id="ov-project-count">18</span> repositories →
                             </button>
+                        </div>
+                        <div class="ov-project-list" id="ov-project-list">
+                            <!-- Rendered by renderOverviewProjects() -->
                         </div>
                     </div>
                 </div>
@@ -1337,62 +1606,31 @@
             <section class="page-view" id="page-projects">
                 <div class="content-wrap">
                     <div class="announcement-bar">
-                        <span class="badge-new">Portfolio</span>
-                        <span>Selected production applications and systems.</span>
+                        <span class="badge-new">GitHub</span>
+                        <span>18 public repositories — all projects, all source code.</span>
                     </div>
 
                     <h2 class="hero-title" style="font-size: clamp(24px, 4vw, 34px); margin-bottom: 12px;">
-                        Selected works &amp; codebases
+                        All projects &amp; codebases
                     </h2>
                     <p class="hero-desc" style="margin-bottom: 24px;">
-                        Explore verified projects covering mobile applications, cloud platforms, e-commerce, and developer tooling.
+                        Every project on my GitHub in one place — mobile apps, full-stack systems, e-commerce, and web experiments. Each card links straight to its source repository.
                     </p>
 
-                    <div class="project-tabs" id="project-tabs">
-                        <div class="project-tab active" onclick="selectProject(0)">[01] AyoRental</div>
-                        <div class="project-tab" onclick="selectProject(1)">[02] Blossom</div>
-                        <div class="project-tab" onclick="selectProject(2)">[03] Vaultify</div>
-                        <div class="project-tab" onclick="selectProject(3)">[04] Singer Explorer</div>
-                        <div class="project-tab" onclick="selectProject(4)">[05] Code Stash</div>
-                    </div>
-
-                    <div class="project-display" id="project-display-box">
-                        <div class="project-img-wrapper" id="project-img-container" onclick="openImageModal()">
-                            <img src="assets/ayorental.png" id="project-main-img" alt="Project preview" decoding="async">
-                        </div>
-
-                        <div class="project-info-pane">
+                    <div class="repo-section flush" id="all-repositories">
+                        <div class="repo-section-head">
                             <div>
-                                <div class="project-badge-num" id="project-seq">PROJECT // 01</div>
-                                <h3 class="project-title" id="project-title-text">AyoRental</h3>
-                                <div class="project-tags" id="project-tags-box">
-                                    <span class="project-tag">Web App</span>
-                                    <span class="project-tag">Supabase</span>
-                                    <span class="project-tag">PHP/Laravel</span>
-                                    <span class="project-tag">Tailwind</span>
-                                </div>
-                                <p class="project-summary" id="project-summary-text">
-                                    AyoRental is a web-based car rental platform that allows users to browse, book, and rent cars with ease.
-                                    Features a modern interface with advanced filtering options and seamless integration with Supabase for real-time data management.
-                                </p>
+                                <h3 class="repo-section-title">
+                                    GitHub repositories <span id="repo-count">// 18 public projects</span>
+                                </h3>
                             </div>
-
-                            <div class="project-actions">
-                                <a href="https://github.com/Qaidy/AyoRental" target="_blank" rel="noopener noreferrer" id="project-github-btn" class="btn-secondary">
-                                    <i class="fa-brands fa-github"></i> View Repository
-                                </a>
-                                <button type="button" class="btn-secondary" onclick="openImageModal()">
-                                    <i class="fa-solid fa-expand"></i> Inspect Screenshot
-                                </button>
-                            </div>
+                            <a href="https://github.com/Qaidy?tab=repositories" target="_blank" rel="noopener noreferrer" class="link-underline" style="color: var(--text-secondary); font-size: 12px;">
+                                github.com/Qaidy ↗
+                            </a>
                         </div>
-                    </div>
-
-                    <div class="project-footer-row">
-                        <span>Use tabs above or [←] [→] keys to inspect each project.</span>
-                        <a href="https://github.com/Qaidy?tab=repositories" target="_blank" rel="noopener noreferrer" class="link-underline" style="color: var(--text-secondary);">
-                            Browse all 20+ repositories on GitHub →
-                        </a>
+                        <div class="repo-grid" id="repo-grid">
+                            <!-- Rendered by renderRepos() -->
+                        </div>
                     </div>
                 </div>
             </section>
@@ -1576,6 +1814,68 @@
                             <div class="skill-cell">HTML5 / CSS3 <span>Core</span></div>
                         </div>
                     </div>
+
+                    <div class="section-separator"></div>
+
+                    <div class="bracket-block" id="certifications">
+                        <h2 class="bracket-heading">Certifications &amp; Credentials</h2>
+                        <p class="bracket-text">
+                            Verified coursework and certifications completed across web fundamentals, programming logic, version control, and backend development.
+                        </p>
+
+                        <div class="cert-grid">
+                            <div class="cert-card">
+                                <div class="cert-top">
+                                    <span class="cert-title">HTML Dasar</span>
+                                    <span class="cert-badge gold">Gold</span>
+                                </div>
+                                <span class="cert-issuer"><i class="fa-solid fa-certificate"></i> Skilvul</span>
+                            </div>
+
+                            <div class="cert-card">
+                                <div class="cert-top">
+                                    <span class="cert-title">CSS Dasar</span>
+                                    <span class="cert-badge gold">Gold</span>
+                                </div>
+                                <span class="cert-issuer"><i class="fa-solid fa-certificate"></i> Skilvul</span>
+                            </div>
+
+                            <div class="cert-card">
+                                <div class="cert-top">
+                                    <span class="cert-title">Belajar Dasar Pemrograman Web</span>
+                                </div>
+                                <span class="cert-issuer"><i class="fa-solid fa-certificate"></i> Dicoding Indonesia</span>
+                            </div>
+
+                            <div class="cert-card">
+                                <div class="cert-top">
+                                    <span class="cert-title">Pengenalan ke Logika Pemrograman (Programming Logic 101)</span>
+                                </div>
+                                <span class="cert-issuer"><i class="fa-solid fa-certificate"></i> Dicoding Indonesia</span>
+                            </div>
+
+                            <div class="cert-card">
+                                <div class="cert-top">
+                                    <span class="cert-title">Belajar Dasar Git dengan GitHub</span>
+                                </div>
+                                <span class="cert-issuer"><i class="fa-solid fa-certificate"></i> Dicoding Indonesia</span>
+                            </div>
+
+                            <div class="cert-card">
+                                <div class="cert-top">
+                                    <span class="cert-title">PHP with MySQL: Build Complete Forum with Admin Panel</span>
+                                </div>
+                                <span class="cert-issuer"><i class="fa-solid fa-certificate"></i> Udemy</span>
+                            </div>
+                        </div>
+
+                        <div class="project-footer-row">
+                            <span>6 credentials listed</span>
+                            <a href="https://www.linkedin.com/in/qaidy-rasyid-810633376/" target="_blank" rel="noopener noreferrer" class="link-underline" style="color: var(--text-secondary);">
+                                View all credentials on LinkedIn →
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </section>
 
@@ -1726,53 +2026,216 @@
     </div>
 
     <script>
-        const projectsData = [
+        // Every public repository on github.com/Qaidy (profile README repo excluded)
+        const reposData = [
             {
-                title: "AyoRental",
-                seq: "PROJECT // 01",
-                tags: ["Full-Stack", "Supabase", "Tailwind CSS", "Web App"],
-                description: "AyoRental is a web-based car rental platform that allows users to browse, book, and rent cars with ease. It features a modern interface with advanced filtering options and seamless integration with Supabase for real-time data management.",
-                image: "assets/ayorental.png",
-                github: "https://github.com/Qaidy/AyoRental"
+                name: "AyoRental",
+                desc: "Web-based car rental platform with vehicle browsing, advanced filters, and real-time booking data.",
+                lang: "HTML",
+                tags: ["Web App", "Supabase", "Tailwind"],
+                repo: "https://github.com/Qaidy/AyoRental",
+                demo: "https://qaidy.github.io/AyoRental/"
             },
             {
-                title: "Blossom",
-                seq: "PROJECT // 02",
-                tags: ["E-Commerce", "Stripe API", "Supabase", "Tailwind CSS"],
-                description: "Blossom is an e-commerce platform that allows users to browse, purchase, and manage their orders with ease. Features a clean, user-friendly interface with advanced filtering options and seamless integration with Stripe for real-time payment processing.",
-                image: "assets/blossomecommerce.png",
-                github: "https://github.com/Qaidy/Blossom.git"
+                name: "Blossom",
+                desc: "E-commerce storefront with product browsing, cart, and a Stripe-ready checkout flow.",
+                lang: "HTML",
+                tags: ["E-Commerce", "Stripe", "Tailwind"],
+                repo: "https://github.com/Qaidy/Blossom",
+                demo: "https://qaidy.github.io/Blossom/"
             },
             {
-                title: "Vaultify",
-                seq: "PROJECT // 03",
-                tags: ["Full-Stack", "FinTech", "Supabase", "Analytics"],
-                description: "Vaultify is a production-ready, full-stack personal financial management platform designed to help users effortlessly track their wealth with real-time insights. Built with an emphasis on clean UI/UX and performance.",
-                image: "assets/vault.png",
-                github: "https://github.com/Qaidy/vaultify.git"
+                name: "vaultify",
+                desc: "Personal finance dashboard for tracking wealth, expenses, and real-time financial insights.",
+                lang: "HTML",
+                tags: ["Web App", "FinTech", "Dashboard"],
+                repo: "https://github.com/Qaidy/vaultify",
+                demo: "https://qaidy.github.io/vaultify/"
             },
             {
-                title: "Singer Explorer",
-                seq: "PROJECT // 04",
-                tags: ["Mobile App", "Flutter", "Dart"],
-                description: "Singer Explorer is a mobile application built with Flutter & Dart designed to discover and explore music artists, comprehensive singer profiles, biographies, and their top hit tracks. Features an intuitive mobile UI and artist cataloging.",
-                image: "assets/home.png",
-                github: "https://github.com/Qaidy/Singer-Explorer.git"
+                name: "Singer-Explorer",
+                desc: "Flutter app for discovering music artists, biographies, and their top hit tracks.",
+                lang: "Dart",
+                tags: ["Mobile", "Flutter"],
+                repo: "https://github.com/Qaidy/Singer-Explorer",
+                demo: "https://qaidy.github.io/Singer-Explorer/"
             },
             {
-                title: "Code Stash",
-                seq: "PROJECT // 05",
-                tags: ["Developer Tool", "Snippet Engine", "JavaScript", "Supabase"],
-                description: "Code Stash is a developer-focused snippet management tool designed to help programmers save, organize, and quickly retrieve reusable code snippets. Built for speed and clarity, it streamlines workflows for developers.",
-                image: "assets/codestash.png",
-                github: "https://github.com/Qaidy/codestash"
+                name: "codestash",
+                desc: "Developer-focused snippet manager to save, organize, and quickly retrieve reusable code.",
+                lang: "HTML",
+                tags: ["Dev Tool", "JavaScript", "Supabase"],
+                repo: "https://github.com/Qaidy/codestash",
+                demo: "https://qaidy.github.io/codestash/"
+            },
+            {
+                name: "lk67",
+                desc: "Dark, cinematic Flutter movie discovery app powered by TMDB — trending feeds, search, watchlist, and detailed movie pages.",
+                lang: "Dart",
+                tags: ["Mobile", "Flutter", "TMDB API"],
+                repo: "https://github.com/Qaidy/lk67",
+                demo: "https://lk67.vercel.app"
+            },
+            {
+                name: "pokemon-go-3",
+                desc: "Pokémon GO Pokédex web app built with Flutter for the web, featuring stats, types, and evolution details.",
+                lang: "JavaScript",
+                tags: ["Mobile", "Flutter Web"],
+                repo: "https://github.com/Qaidy/pokemon-go-3",
+                demo: "https://pokemon-go-3.vercel.app/"
+            },
+            {
+                name: "JSONPlaceholder",
+                desc: "Flutter school project consuming the JSONPlaceholder REST API across posts, comments, albums, users, photos, and todos.",
+                lang: "Dart",
+                tags: ["Mobile", "Flutter", "REST API"],
+                repo: "https://github.com/Qaidy/JSONPlaceholder",
+                demo: "https://jsonplaceholder-snowy.vercel.app"
+            },
+            {
+                name: "E_Library",
+                desc: "Laravel digital library system for managing books, categories, loans, and user roles.",
+                lang: "Blade",
+                tags: ["Full-Stack", "Laravel", "MySQL"],
+                repo: "https://github.com/Qaidy/E_Library"
+            },
+            {
+                name: "NoteNest",
+                desc: "Laravel note-taking application with tags, search, and per-user note management.",
+                lang: "Blade",
+                tags: ["Full-Stack", "Laravel", "MySQL"],
+                repo: "https://github.com/Qaidy/NoteNest"
+            },
+            {
+                name: "payroll_website",
+                desc: "Laravel payroll management system covering employees, attendance, payroll runs, and role-based access.",
+                lang: "Blade",
+                tags: ["Full-Stack", "Laravel", "MySQL"],
+                repo: "https://github.com/Qaidy/payroll_website"
+            },
+            {
+                name: "EventKu",
+                desc: "Event discovery platform landing site with event listings, categories, and detail pages built on Bootstrap.",
+                lang: "HTML",
+                tags: ["Website", "Bootstrap"],
+                repo: "https://github.com/Qaidy/EventKu"
+            },
+            {
+                name: "E-Report-Web",
+                desc: "IDN E-Report — web application for submitting, editing, and tracking reports with detailed report views.",
+                lang: "HTML",
+                tags: ["Website", "JavaScript"],
+                repo: "https://github.com/Qaidy/E-Report-Web"
+            },
+            {
+                name: "AETHER",
+                desc: "Multi-page premium men's fashion storefront with product catalog, cart, checkout, and product detail pages.",
+                lang: "HTML",
+                tags: ["Website", "E-Commerce"],
+                repo: "https://github.com/Qaidy/AETHER"
+            },
+            {
+                name: "Company-Profile",
+                desc: "SyntaxLabs company profile website — responsive landing page built as a school project.",
+                lang: "HTML",
+                tags: ["Website", "Bootstrap"],
+                repo: "https://github.com/Qaidy/Company-Profile"
+            },
+            {
+                name: "monochrome-quickshell-custom",
+                desc: "Personal CachyOS/Arch Hyprland dotfiles with a customized monochrome Quickshell bar, panels, and GTK theme.",
+                lang: "QML",
+                tags: ["Dotfiles", "Hyprland", "Linux"],
+                repo: "https://github.com/Qaidy/monochrome-quickshell-custom"
+            },
+            {
+                name: "dart-fundamental",
+                desc: "Collection of Dart fundamentals exercises and practice programs.",
+                lang: "Dart",
+                tags: ["Learning", "Dart"],
+                repo: "https://github.com/Qaidy/dart-fundamental"
+            },
+            {
+                name: "my-portfolio",
+                desc: "This portfolio site — a dark, terminal-inspired single-page profile built with vanilla HTML, CSS, and JavaScript.",
+                lang: "HTML",
+                tags: ["Website", "HTML/CSS/JS"],
+                repo: "https://github.com/Qaidy/my-portfolio",
+                demo: "https://qrhportfolio.vercel.app"
             }
         ];
+
+        const languageColors = {
+            HTML: "#e34c26",
+            Dart: "#00b4ab",
+            JavaScript: "#f1e05a",
+            Blade: "#f7523f",
+            QML: "#44a51c",
+            PHP: "#4f5d95",
+            CSS: "#563d7c"
+        };
+
+        function renderRepos() {
+            const grid = document.getElementById('repo-grid');
+            if (!grid) return;
+
+            const count = document.getElementById('repo-count');
+            if (count) count.textContent = `// ${reposData.length} public projects`;
+
+            grid.innerHTML = reposData.map((repo, i) => `
+                <article class="repo-card">
+                    <div class="repo-card-top">
+                        <span class="repo-name"><i class="fa-brands fa-github"></i>${repo.name}</span>
+                        <span class="repo-seq">${String(i + 1).padStart(2, '0')}</span>
+                    </div>
+                    <p class="repo-desc">${repo.desc}</p>
+                    <div class="repo-meta">
+                        <span class="repo-pill repo-lang">
+                            <span class="repo-lang-dot" style="background:${languageColors[repo.lang] || '#5e5d59'}"></span>${repo.lang}
+                        </span>
+                        ${repo.tags.map(tag => `<span class="repo-pill">${tag}</span>`).join('')}
+                    </div>
+                    <div class="repo-card-links">
+                        <a href="${repo.repo}" target="_blank" rel="noopener noreferrer" class="repo-link primary">
+                            <i class="fa-brands fa-github"></i> Repository
+                        </a>
+                        ${repo.demo ? `<a href="${repo.demo}" target="_blank" rel="noopener noreferrer" class="repo-link">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo
+                        </a>` : ''}
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderOverviewProjects() {
+            const list = document.getElementById('ov-project-list');
+            if (!list) return;
+
+            const count = document.getElementById('ov-project-count');
+            if (count) count.textContent = reposData.length;
+
+            const featuredNames = ['lk67', 'payroll_website', 'AyoRental', 'Blossom', 'Singer-Explorer', 'vaultify'];
+            const featuredRepos = featuredNames
+                .map(name => reposData.find(repo => repo.name === name))
+                .filter(Boolean);
+
+            list.innerHTML = featuredRepos.map((repo, i) => `
+                <a class="ov-project-row" href="${repo.repo}" target="_blank" rel="noopener noreferrer">
+                    <span class="ov-project-index">${String(i + 1).padStart(2, '0')}</span>
+                    <span class="ov-project-body">
+                        <span class="ov-project-name"><i class="fa-brands fa-github"></i>${repo.name}</span>
+                        <span class="ov-project-desc">${repo.desc}</span>
+                    </span>
+                    <span class="ov-project-tags">${repo.lang} &middot; ${repo.tags.slice(0, 2).join(' · ')}</span>
+                    <i class="fa-solid fa-arrow-right ov-project-arrow"></i>
+                </a>
+            `).join('');
+        }
 
         const pages = ['overview', 'projects', 'experience', 'faq'];
         let currentPageIndex = 0;
 
-        function switchPage(pageId, projectTargetIdx = null) {
+        function switchPage(pageId) {
             const index = pages.indexOf(pageId);
             if (index === -1) return;
             currentPageIndex = index;
@@ -1800,10 +2263,6 @@
             const activeNav = document.querySelector(`.nav-item[data-page="${pageId}"]`);
             if (activeNav && activeNav.scrollIntoView) {
                 activeNav.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-            }
-
-            if (pageId === 'projects' && projectTargetIdx !== null) {
-                selectProject(projectTargetIdx);
             }
 
             if (window.location.hash.replace('#', '') !== pageId) {
@@ -1871,36 +2330,13 @@
         document.addEventListener('touchend', (e) => {
             const drawer = document.getElementById('mobile-nav-drawer');
             if (drawer && drawer.classList.contains('open')) return;
-            if (e.target.closest('.project-tabs, .nav-links, .tech-logos-row, .img-modal, .mobile-nav-drawer, input, .exp-gallery-grid')) return;
+            if (e.target.closest('.repo-grid, .nav-links, .tech-logos-row, .img-modal, .mobile-nav-drawer, input, .exp-gallery-grid')) return;
             const dx = e.changedTouches[0].clientX - touchX;
             const dy = e.changedTouches[0].clientY - touchY;
             if (Math.abs(dx) > 80 && Math.abs(dy) < 50) {
                 dx < 0 ? nextPage() : prevPage();
             }
         }, { passive: true });
-
-        let currentProjectIndex = 0;
-        function selectProject(idx) {
-            currentProjectIndex = idx;
-            const project = projectsData[idx];
-            if (!project) return;
-
-            document.querySelectorAll('.project-tab').forEach((tab, i) => {
-                tab.classList.toggle('active', i === idx);
-                if (i === idx && tab.scrollIntoView) {
-                    tab.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
-                }
-            });
-
-            document.getElementById('project-seq').textContent = project.seq;
-            document.getElementById('project-title-text').textContent = project.title;
-            document.getElementById('project-summary-text').textContent = project.description;
-            document.getElementById('project-main-img').src = project.image;
-            document.getElementById('project-github-btn').href = project.github;
-
-            document.getElementById('project-tags-box').innerHTML =
-                project.tags.map(t => `<span class="project-tag">${t}</span>`).join('');
-        }
 
         // Toggle dokumentasi IT Trainer
         function toggleDocs(btn) {
@@ -1953,9 +2389,8 @@
         function openImageModal(src, caption) {
             const target = document.getElementById('img-modal-target');
             const cap = document.getElementById('img-modal-caption');
-            const projectImg = document.getElementById('project-main-img');
 
-            target.src = src || (projectImg ? projectImg.src : '');
+            target.src = src || '';
 
             if (caption) {
                 cap.textContent = caption;
@@ -1973,6 +2408,8 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
+            renderRepos();
+            renderOverviewProjects();
             const hash = window.location.hash.replace('#', '');
             switchPage(pages.includes(hash) ? hash : 'overview');
         });
