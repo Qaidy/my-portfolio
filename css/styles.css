@@ -595,7 +595,7 @@ section[id] {
 
 .fact-strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin-top: clamp(48px, 7vw, 80px);
   border-top: 1px solid var(--hairline);
   border-bottom: 1px solid var(--hairline);
@@ -1437,7 +1437,6 @@ section[id] {
   }
 
   .fact:nth-child(n + 3) {
-    grid-column: 1 / -1;
     border-top: 1px solid var(--hairline-soft);
   }
 
