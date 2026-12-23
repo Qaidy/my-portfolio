@@ -80,6 +80,16 @@
     "demo": "https://jsonplaceholder-snowy.vercel.app"
   },
   {
+    "id": "firebase-flutter",
+    "name": "Firebase Flutter",
+    "category": "mobile",
+    "language": "Dart",
+    "tags": ["Flutter", "Dart", "Firebase Auth", "Cloud Firestore"],
+    "description": "A Flutter app with Firebase Auth, email verification, session persistence, and real-time per-user notes CRUD in Cloud Firestore.",
+    "repo": "https://github.com/Qaidy/firebase-flutter",
+    "demo": null
+  },
+  {
     "id": "e-library",
     "name": "E-Library",
     "category": "laravel",
@@ -171,11 +181,11 @@
   },
   {
     "id": "my-portfolio",
-    "name": "Previous Portfolio",
+    "name": "Portfolio Website",
     "category": "web",
     "language": "Python",
     "tags": ["Portfolio site", "Vercel"],
-    "description": "My previous portfolio website, still live on Vercel.",
+    "description": "My portfolio website, live on Vercel.",
     "repo": "https://github.com/Qaidy/my-portfolio",
     "demo": "https://qrhportfolio.vercel.app"
   }
