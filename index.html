@@ -3,635 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Qaidy Rasyid Hidayat | Full-Stack Web &amp; Mobile Developer</title>
-  <meta name="description" content="Portfolio of Qaidy Rasyid Hidayat, a full-stack web and mobile developer in Indonesia working with Laravel, JavaScript, Supabase, and Flutter, and teaching web development at three schools.">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090909">
-  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@500;600&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
-  <style>
-    /*
-      Design Read: personal portfolio for clients, recruiters, and collaborators.
-      Visual language: Framer-style dark artboard, dial ENERGY 3 / RHYTHM 3 / MOTION 2.
-    */
-    :root {
-      color-scheme: dark;
-      --canvas: #090909;
-      --surface-1: #141414;
-      --surface-2: #1c1c1c;
-      --hairline: #262626;
-      --hairline-soft: #1a1a1a;
-      --ink: #ffffff;
-      --ink-muted: #999999;
-      --accent: #0099ff;
-      --on-primary: #000000;
-      --line-control: #6b6b6b;
-      --spotlight-violet: #6a4cf5;
-      --spotlight-magenta: #d44df0;
-      --spotlight-orange: #ff7a3d;
-      --spotlight-coral: #ff5577;
-      --font-display: 'Geist', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --radius-xs: 4px;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 15px;
-      --radius-xl: 20px;
-      --radius-xxl: 30px;
-      --radius-pill: 100px;
-      --container: 1199px;
-      --gutter: clamp(20px, 4vw, 40px);
-      --header-h: 64px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      background: var(--canvas);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 15px;
-      line-height: 1.6;
-      font-feature-settings: "cv01", "cv05", "cv09", "cv11", "ss03", "ss07";
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow-x: clip;
-    }
-    body.menu-open { overflow: hidden; }
-    img { display: block; max-width: 100%; }
-    a { color: inherit; }
-    button, input, textarea { font: inherit; }
-    a[href], button, summary, label[for] { cursor: pointer; }
-    button:disabled, input:disabled, textarea:disabled { cursor: not-allowed; }
-    p { margin: 0; }
-    ::selection { background: var(--accent); color: var(--canvas); }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    .spotlight:focus-visible, .spotlight :focus-visible { outline-color: #ffffff; }
-
-    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
-    .sr-only {
-      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
-    }
-    .nowrap { white-space: nowrap; }
-
-    .skip-link {
-      position: fixed; left: 16px; top: -100px; z-index: 250;
-      display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px;
-      background: var(--ink); color: var(--on-primary); border-radius: var(--radius-pill);
-      font-family: var(--font-display); font-weight: 500; font-size: 14px; text-decoration: none;
-    }
-    .skip-link:focus { top: 12px; }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      min-height: 44px; padding: 0 20px; border-radius: var(--radius-pill);
-      border: 1px solid transparent; cursor: pointer;
-      font-family: var(--font-display); font-weight: 500; font-size: 14px;
-      letter-spacing: -0.005em; line-height: 1.2; text-decoration: none; white-space: nowrap;
-      transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
-    }
-    .btn svg { width: 15px; height: 15px; flex: none; }
-    .btn-primary { background: var(--ink); color: var(--on-primary); border-color: var(--ink); }
-    .btn-primary:hover { background: #e6e6e6; border-color: #e6e6e6; }
-    .btn-secondary { background: var(--surface-1); color: var(--ink); border-color: var(--line-control); }
-    .btn-secondary:hover { background: var(--surface-2); border-color: #8a8a8a; }
-    .btn:active { transform: scale(.98); }
-    .btn-sm { min-height: 44px; padding: 0 16px; font-size: 13px; }
-
-    /* Header */
-    .site-header {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--canvas); border-bottom: 1px solid var(--hairline);
-    }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: var(--header-h); }
-    .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
-    .brand-mark { width: 28px; height: 28px; border-radius: var(--radius-sm); }
-    .brand-name { font-family: var(--font-display); font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
-    .brand:hover .brand-name, .brand:active .brand-name { text-decoration: underline; text-underline-offset: 4px; }
-    .brand:active { transform: translateY(1px); }
-    .brand-tag {
-      font-size: 11px; letter-spacing: .12em; line-height: 1.4; color: var(--ink-muted);
-      border: 1px solid var(--hairline); border-radius: var(--radius-xs); padding: 1px 5px;
-    }
-    .desktop-nav { display: flex; align-items: center; gap: 4px; margin-left: auto; }
-    .nav-link {
-      display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px;
-      border-radius: var(--radius-pill); color: var(--ink-muted); font-size: 14px; text-decoration: none;
-      transition: color .18s ease;
-    }
-    .nav-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
-    .nav-link.is-active { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
-    .nav-actions { display: inline-flex; align-items: center; gap: 8px; margin-left: 8px; padding-left: 12px; border-left: 1px solid var(--hairline); }
-    .nav-actions .nav-link { padding-inline: 10px; }
-    .nav-link:active { transform: translateY(1px); }
-
-    .menu-toggle {
-      display: none; align-items: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 0 14px;
-      border-radius: var(--radius-pill); border: 1px solid var(--line-control);
-      background: var(--surface-1); color: var(--ink);
-      font-family: var(--font-display); font-weight: 500; font-size: 13px; line-height: 1;
-    }
-    .menu-toggle:hover { background: var(--surface-2); border-color: #8a8a8a; }
-    .menu-toggle:active { transform: scale(.98); }
-    .menu-icon { width: 14px; height: 14px; flex: none; }
-    .menu-toggle .icon-close { display: none; }
-    .menu-toggle[aria-expanded="true"] .icon-menu { display: none; }
-    .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
-
-    .mobile-menu {
-      display: none; position: fixed; inset: var(--header-h) 0 0 0; z-index: 99;
-      background: var(--canvas); border-top: 1px solid var(--hairline);
-      overflow-y: auto; padding: 16px 0 32px;
-    }
-    .mobile-menu:not([hidden]) { display: block; }
-    .mobile-menu-inner { display: flex; flex-direction: column; }
-    .mobile-nav-link {
-      display: flex; align-items: center; justify-content: space-between; min-height: 60px;
-      border-bottom: 1px solid var(--hairline); text-decoration: none; color: var(--ink-muted);
-      font-family: var(--font-display); font-weight: 500; font-size: 28px; letter-spacing: -0.03em;
-    }
-    .mobile-nav-link:hover, .mobile-nav-link.is-active { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
-    .mobile-nav-link:active { transform: translateX(2px); }
-    .mobile-menu-actions { display: flex; flex-direction: column; gap: 10px; padding-top: 24px; }
-    .mobile-menu-actions .btn { width: 100%; }
-
-    /* Shared section typography */
-    .section { padding-block: clamp(64px, 9vw, 112px); }
-    .section-head {
-      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-      gap: 16px clamp(28px, 5vw, 64px); align-items: end;
-      margin-bottom: clamp(28px, 4.5vw, 52px);
-    }
-    .section-meta {
-      margin: 0 0 14px; font-size: 12px; letter-spacing: .06em; line-height: 1.4;
-      color: var(--ink-muted);
-    }
-    .section-title {
-      margin: 0; font-family: var(--font-display); font-weight: 600;
-      font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.04; letter-spacing: -0.04em;
-      text-wrap: balance;
-    }
-    .section-desc { margin: 0; font-size: clamp(.95rem, 1.2vw, 1.05rem); line-height: 1.65; color: var(--ink-muted); max-width: 56ch; }
-    .inline-link {
-      display: inline-flex; align-items: center; gap: 4px; min-height: 44px;
-      color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;
-    }
-    .inline-link:hover { color: #66c2ff; }
-    .faq-answer .inline-link { min-height: 0; }
-
-    /* Hero */
-    .hero { padding-top: clamp(44px, 7vw, 88px); padding-bottom: clamp(48px, 6vw, 72px); }
-    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-    .hero-kicker { margin: 0 0 20px; font-size: 13px; letter-spacing: .02em; color: var(--ink-muted); }
-    .hero-title {
-      margin: 0; font-family: var(--font-display); font-weight: 600;
-      font-size: clamp(2.55rem, 5.6vw, 4.9rem); line-height: .98; letter-spacing: -0.045em;
-      text-wrap: balance;
-    }
-    .hero-desc { margin: 24px 0 0; font-size: clamp(1.125rem, 1.5vw, 1.2rem); line-height: 1.6; color: var(--ink-muted); max-width: 54ch; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-    .hero-aside { display: flex; flex-direction: column; gap: 14px; }
-
-    .build-board { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius-xl); padding: 22px; }
-    .board-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--hairline); }
-    .board-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .board-id img { width: 38px; height: 38px; border-radius: var(--radius-md); flex: none; }
-    .board-label { font-size: 12px; color: var(--ink-muted); line-height: 1.4; }
-    .board-name { margin-top: 2px; font-family: var(--font-display); font-weight: 500; font-size: 15px; letter-spacing: -0.01em; line-height: 1.3; }
-    .board-meta { font-size: 12px; color: var(--ink-muted); border: 1px solid var(--hairline); border-radius: var(--radius-pill); padding: 4px 10px; white-space: nowrap; }
-    .layer-list { list-style: none; margin: 0; padding: 0; }
-    .layer { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; padding: 15px 0; border-bottom: 1px solid var(--hairline); }
-    .layer:last-child { border-bottom: 0; padding-bottom: 2px; }
-    .layer-index { font-size: 12px; color: var(--ink-muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
-    .layer-title { font-family: var(--font-display); font-weight: 500; font-size: 16px; letter-spacing: -0.015em; line-height: 1.3; }
-    .layer-desc { margin-top: 4px; font-size: 13px; color: var(--ink-muted); line-height: 1.55; }
-    .board-foot { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--hairline); font-size: 13px; line-height: 1.5; }
-
-    /* Spotlight surfaces: two on the page, hero tile and contact card */
-    .spotlight {
-      background:
-        linear-gradient(rgba(9, 9, 9, .40), rgba(9, 9, 9, .40)),
-        linear-gradient(135deg, var(--spotlight-violet) 0%, var(--spotlight-magenta) 52%, var(--spotlight-orange) 100%);
-      color: #ffffff;
-    }
-    .spotlight-teaching {
-      display: flex; flex-direction: column; gap: 8px; padding: 22px;
-      border-radius: var(--radius-xxl); text-decoration: none; border: 1px solid rgba(255, 255, 255, .18);
-      transition: transform .25s cubic-bezier(.2, .7, .2, 1), filter .25s ease;
-    }
-    .spotlight-teaching:hover { transform: translateY(-2px); filter: brightness(1.06); }
-    .spotlight-teaching:active { transform: scale(.99); filter: brightness(.98); }
-    .spotlight-kicker { font-size: 12px; letter-spacing: .04em; line-height: 1.4; }
-    .spotlight-title { font-family: var(--font-display); font-weight: 600; font-size: 24px; line-height: 1.12; letter-spacing: -0.025em; }
-    .spotlight-desc { font-size: 13px; line-height: 1.5; }
-    .spotlight-cta { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-family: var(--font-display); font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
-
-    .ledger {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin: clamp(40px, 6vw, 64px) 0 0;
-      border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline);
-    }
-    .ledger-item { padding: 20px; border-left: 1px solid var(--hairline); }
-    .ledger-item:first-child { border-left: 0; padding-left: 0; }
-    .ledger-value { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-    .ledger-label { margin: 8px 0 0; font-size: 13px; color: var(--ink-muted); line-height: 1.4; }
-
-    /* Work */
-    .work-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
-    .work-rail { position: sticky; top: 88px; display: flex; flex-direction: column; gap: 18px; }
-    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-btn {
-      display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px;
-      border-radius: var(--radius-pill); border: 1px solid var(--line-control);
-      background: transparent; color: var(--ink);
-      font-family: var(--font-display); font-weight: 500; font-size: 13px; line-height: 1;
-      transition: background-color .18s ease, color .18s ease, border-color .18s ease;
-    }
-    .filter-btn:hover { background: var(--surface-1); }
-    .filter-btn:active { transform: scale(.98); }
-    .filter-btn[aria-pressed="true"] { background: var(--ink); color: var(--on-primary); border-color: var(--ink); }
-    .filter-count { font-size: 12px; opacity: .72; font-variant-numeric: tabular-nums; }
-    .results-count { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
-    .project-grid { border-top: 1px solid var(--hairline); }
-    .project-card {
-      display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 16px 20px;
-      padding: 22px 12px; margin-inline: -12px; border-bottom: 1px solid var(--hairline);
-      transition: background-color .2s ease;
-    }
-    .project-card:hover { background: var(--surface-1); }
-    .project-card[hidden] { display: none; }
-    .project-index { font-size: 12px; color: var(--ink-muted); padding-top: 5px; font-variant-numeric: tabular-nums; }
-    .project-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
-    .project-name { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.05rem, 1.6vw, 1.25rem); letter-spacing: -0.02em; line-height: 1.25; }
-    .project-lang { font-size: 11px; letter-spacing: .05em; line-height: 1.4; color: var(--ink-muted); border: 1px solid var(--hairline); border-radius: var(--radius-xs); padding: 2px 6px; }
-    .project-desc { margin-top: 7px; font-size: 14px; line-height: 1.6; color: var(--ink-muted); max-width: 62ch; }
-    .tag-list { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; }
-    .tag { font-size: 11.5px; color: var(--ink-muted); border: 1px solid var(--hairline); border-radius: var(--radius-pill); padding: 3px 9px; line-height: 1.4; }
-    .project-links { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: flex-end; gap: 6px; }
-    .project-link {
-      display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px;
-      border-radius: var(--radius-pill); border: 1px solid var(--line-control);
-      color: var(--ink); font-family: var(--font-display); font-weight: 500; font-size: 12.5px; line-height: 1;
-      text-decoration: none; white-space: nowrap;
-      transition: background-color .18s ease, color .18s ease, border-color .18s ease;
-    }
-    .project-link:hover { background: var(--ink); color: var(--on-primary); border-color: var(--ink); }
-    .project-link:active { transform: scale(.98); }
-    .empty-state { padding: 36px 20px; border: 1px dashed var(--hairline); border-top: 0; color: var(--ink-muted); font-size: 14px; text-align: center; }
-
-    /* Experience */
-    .experience-shell { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius-xxl); padding: clamp(20px, 4vw, 40px); }
-    .tablist { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 24px; border-bottom: 1px solid var(--hairline); }
-    .tab-btn {
-      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px;
-      border-radius: var(--radius-pill); border: 1px solid var(--line-control);
-      background: transparent; color: var(--ink);
-      font-family: var(--font-display); font-weight: 500; font-size: 13.5px; line-height: 1;
-      transition: background-color .18s ease, color .18s ease, border-color .18s ease;
-    }
-    .tab-btn:hover { background: var(--surface-2); }
-    .tab-btn:active { transform: scale(.98); }
-    .tab-btn[aria-selected="true"] { background: var(--ink); color: var(--on-primary); border-color: var(--ink); }
-    .tab-panel { padding-top: clamp(24px, 3vw, 36px); }
-    .tab-panel[hidden] { display: none; }
-    .tab-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
-    .exp-role { font-size: 12px; letter-spacing: .06em; line-height: 1.4; color: var(--ink-muted); margin-bottom: 8px; }
-    .exp-school { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; letter-spacing: -0.03em; }
-    .exp-location { margin-top: 8px; color: var(--ink-muted); font-size: 14px; }
-    .exp-duties { list-style: none; margin: 20px 0 0; padding: 0; border-top: 1px solid var(--hairline); }
-    .exp-duties li { padding: 12px 0; border-bottom: 1px solid var(--hairline); font-size: 14px; color: var(--ink-muted); line-height: 1.6; }
-    .gallery-head { font-size: 12px; color: var(--ink-muted); line-height: 1.5; margin-bottom: 12px; }
-    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .photo-btn {
-      position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0;
-      border: 1px solid var(--hairline); border-radius: var(--radius-lg); overflow: hidden;
-      background: var(--surface-2); cursor: pointer;
-      transition: border-color .2s ease;
-    }
-    .photo-btn:hover { border-color: var(--line-control); }
-    .photo-btn:active { border-color: var(--ink); }
-    .photo-btn:active img { transform: scale(.99); }
-    .photo-btn img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s cubic-bezier(.2, .7, .2, 1); }
-    .photo-btn:hover img { transform: scale(1.03); }
-    .photo-no { position: absolute; left: 10px; bottom: 10px; padding: 3px 7px; border-radius: var(--radius-xs); background: rgba(9, 9, 9, .82); color: #ffffff; font-size: 11px; letter-spacing: .04em; line-height: 1.4; }
-
-    /* Skills */
-    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); align-items: start; }
-    .skill-col { display: flex; flex-direction: column; gap: clamp(28px, 4vw, 44px); }
-    .skill-group-title { margin: 0 0 12px; font-size: 12px; letter-spacing: .06em; line-height: 1.4; color: var(--ink-muted); }
-    .skill-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
-    .skill-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--hairline); }
-    .skill-name { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.05rem, 1.5vw, 1.2rem); letter-spacing: -0.02em; line-height: 1.3; }
-    .skill-type { font-size: 12px; color: var(--ink-muted); text-align: right; line-height: 1.4; }
-
-    /* Credentials */
-    .credentials-card { background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius-xl); padding: clamp(20px, 4vw, 40px); }
-    .cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .cert-card { display: flex; flex-direction: column; gap: 10px; min-height: 132px; padding: 20px; background: var(--canvas); border: 1px solid var(--hairline); border-radius: var(--radius-lg); }
-    .cert-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .cert-issuer { font-size: 12px; letter-spacing: .04em; line-height: 1.4; color: var(--ink-muted); }
-    .cert-badge { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: .02em; line-height: 1.4; background: var(--ink); color: var(--on-primary); border-radius: var(--radius-pill); padding: 3px 10px; white-space: nowrap; }
-    .cert-title { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.3; letter-spacing: -0.015em; }
-    .certs-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--hairline); }
-    .certs-count { font-size: 13px; color: var(--ink-muted); }
-
-    /* FAQ */
-    .faq-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
-    .faq-intro { position: sticky; top: 96px; }
-    .faq-list { border-top: 1px solid var(--hairline); }
-    .faq-item { border-bottom: 1px solid var(--hairline); }
-    .faq-item summary {
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
-      min-height: 56px; padding: 20px 0; cursor: pointer; list-style: none;
-      font-family: var(--font-display); font-weight: 500; font-size: clamp(1.05rem, 1.6vw, 1.22rem);
-      letter-spacing: -0.02em; line-height: 1.35;
-    }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .faq-item summary:active { color: var(--ink-muted); }
-    .faq-icon { position: relative; flex: none; width: 18px; height: 18px; }
-    .faq-icon::before, .faq-icon::after {
-      content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1.5px;
-      background: currentColor; transform: translateY(-50%);
-      transition: transform .2s ease;
-    }
-    .faq-icon::after { transform: translateY(-50%) rotate(90deg); }
-    .faq-item[open] .faq-icon::after { transform: translateY(-50%) rotate(0deg); }
-    .faq-answer { padding: 0 44px 22px 0; color: var(--ink-muted); font-size: 15px; line-height: 1.7; max-width: 62ch; }
-
-    /* Contact */
-    .contact-section { padding-block: clamp(64px, 9vw, 112px) clamp(48px, 6vw, 72px); }
-    .contact-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(16px, 2.5vw, 28px); align-items: stretch; }
-    .contact-spotlight { display: flex; flex-direction: column; border-radius: var(--radius-xxl); padding: clamp(24px, 4vw, 42px); }
-    .contact-spotlight .section-meta { color: #ffffff; margin-bottom: 14px; }
-    .contact-spotlight h2 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; }
-    .contact-lead { margin-top: 14px; font-size: 15px; line-height: 1.65; color: #ffffff; max-width: 46ch; }
-    .contact-channels { display: grid; margin-top: 26px; border-top: 1px solid rgba(255, 255, 255, .38); }
-    .channel { display: grid; gap: 6px; padding: 18px 0; border-bottom: 1px solid rgba(255, 255, 255, .38); }
-    .channel-label { font-size: 12px; letter-spacing: .05em; line-height: 1.4; color: #ffffff; }
-    .channel-value { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.1rem, 1.8vw, 1.3rem); letter-spacing: -0.015em; line-height: 1.3; color: #ffffff; overflow-wrap: anywhere; }
-    .channel-desc { font-size: 13px; line-height: 1.5; color: #ffffff; }
-    .channel-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .spotlight .btn-primary { background: #ffffff; color: var(--canvas); border-color: #ffffff; }
-    .spotlight .btn-primary:hover { background: #f0f0f0; border-color: #f0f0f0; }
-    .spotlight .btn-secondary { background: var(--canvas); color: #ffffff; border-color: rgba(255, 255, 255, .82); }
-    .spotlight .btn-secondary:hover { background: var(--surface-2); border-color: #ffffff; }
-    .contact-profiles-label { margin-top: 20px; font-size: 12px; letter-spacing: .05em; line-height: 1.4; color: #ffffff; }
-    .contact-profiles { display: flex; flex-wrap: wrap; gap: 2px 18px; margin-top: 4px; }
-    .contact-profile-link {
-      display: inline-flex; align-items: center; gap: 4px; min-height: 44px;
-      color: #ffffff; font-size: 13px; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px;
-    }
-    .contact-profile-link:hover { text-decoration-thickness: 2px; }
-    .contact-profile-link:active { transform: translateY(1px); }
-
-    .contact-form-card { display: flex; flex-direction: column; background: var(--surface-1); border: 1px solid var(--hairline); border-radius: var(--radius-xl); padding: clamp(24px, 4vw, 42px); }
-    .contact-form-title { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 1.9rem); letter-spacing: -0.03em; line-height: 1.15; }
-    .contact-form-note { margin-top: 10px; color: var(--ink-muted); font-size: 14px; line-height: 1.6; }
-    .contact-form { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
-    .form-field { display: flex; flex-direction: column; gap: 8px; }
-    .form-label { font-family: var(--font-display); font-size: 13px; font-weight: 500; line-height: 1.4; color: var(--ink); }
-    .form-textarea {
-      width: 100%; min-height: 170px; resize: vertical; padding: 14px 16px;
-      background: var(--surface-2); color: var(--ink);
-      border: 1px solid var(--line-control); border-radius: var(--radius-lg);
-      font-size: 15px; line-height: 1.6;
-    }
-    .form-textarea::placeholder { color: var(--ink-muted); }
-    .form-textarea:hover { border-color: #8a8a8a; }
-    .form-hint { font-size: 12.5px; color: var(--ink-muted); line-height: 1.55; }
-    .contact-form .btn { align-self: flex-start; margin-top: 6px; }
-
-    /* Footer */
-    .site-footer { border-top: 1px solid var(--hairline); padding: 28px 0 36px; }
-    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
-    .footer-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-family: var(--font-display); font-weight: 500; font-size: 14px; }
-    .footer-brand img { width: 24px; height: 24px; border-radius: var(--radius-sm); }
-    .footer-note { color: var(--ink-muted); font-size: 13px; }
-    .footer-top { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink-muted); text-decoration: none; font-size: 13px; }
-    .footer-top:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
-    .footer-top:active { transform: translateY(1px); }
-
-    /* Toast and dialog */
-    .toast {
-      position: fixed; left: 50%; bottom: 24px; z-index: 300;
-      max-width: calc(100vw - 32px); padding: 10px 18px;
-      background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-control);
-      border-radius: var(--radius-pill); font-size: 13px; text-align: center;
-      opacity: 0; visibility: hidden; transform: translate(-50%, 12px);
-      transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
-    }
-    .toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
-    .image-dialog {
-      max-width: min(94vw, 1120px); max-height: 92dvh; padding: 0; overflow: hidden;
-      background: var(--canvas); color: var(--ink); border: 1px solid var(--hairline); border-radius: var(--radius-xl);
-    }
-    .image-dialog::backdrop { background: rgba(0, 0, 0, .82); }
-    .dialog-inner { position: relative; display: flex; flex-direction: column; align-items: center; padding: 16px; }
-    .dialog-image { display: block; width: auto; height: auto; max-width: min(90vw, 1040px); max-height: 76dvh; object-fit: contain; border-radius: var(--radius-md); background: var(--surface-1); }
-    .dialog-caption { margin: 12px 8px 4px; font-size: 13px; color: var(--ink-muted); text-align: center; }
-    .dialog-close {
-      position: absolute; top: 12px; right: 12px; z-index: 2; width: 44px; height: 44px; min-width: 44px;
-      display: inline-flex; align-items: center; justify-content: center;
-      border-radius: var(--radius-pill); border: 1px solid var(--line-control);
-      background: var(--canvas); color: var(--ink); cursor: pointer;
-    }
-    .dialog-close:hover { background: var(--surface-2); }
-    .dialog-close:active { transform: scale(.96); }
-    .dialog-close svg { width: 16px; height: 16px; }
-    .has-dialog { overflow: hidden; }
-
-    /* Purposeful reveal motion */
-    .has-reveal .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1); }
-    .has-reveal .reveal.is-visible { opacity: 1; transform: none; }
-
-    @media (max-width: 960px) {
-      .desktop-nav { display: none; }
-      .menu-toggle { display: inline-flex; }
-      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
-      .hero-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-      .work-layout { grid-template-columns: 1fr; gap: 20px; }
-      .work-rail { position: static; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-      .tab-grid { grid-template-columns: 1fr; }
-      .faq-layout { grid-template-columns: 1fr; gap: 24px; }
-      .faq-intro { position: static; }
-      .contact-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 760px) {
-      .section-head { grid-template-columns: 1fr; gap: 14px; align-items: start; }
-      .hero-aside { grid-template-columns: 1fr; }
-      .ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ledger-item:nth-child(odd) { border-left: 0; padding-left: 0; }
-      .ledger-item:nth-child(n + 3) { border-top: 1px solid var(--hairline); }
-      .skills-grid { grid-template-columns: 1fr; }
-      .cert-grid { grid-template-columns: 1fr; }
-      .cert-card { min-height: 0; }
-      .project-card { grid-template-columns: 24px minmax(0, 1fr); gap: 12px; }
-      .project-links { grid-column: 2; justify-content: flex-start; margin-top: -8px; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
-    }
-    @media (max-width: 560px) {
-      .tablist { gap: 6px; }
-      .gallery { gap: 8px; }
-      .channel-actions .btn { flex: 1 1 auto; }
-      .faq-answer { padding-right: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
-      }
-      .has-reveal .reveal { opacity: 1; transform: none; }
-      .spotlight-teaching:hover { transform: none; }
-      .photo-btn:hover img { transform: none; }
-    }
-  </style>
+  <title>Qaidy Rasyid Hidayat | Building full-stack websites &amp; clean systems.</title>
+  <meta name="description" content="Portfolio of Qaidy Rasyid Hidayat, a developer building full-stack websites and clean systems with Laravel, JavaScript, and Flutter.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/mona-sans-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/teaching/cikal-02-sm.jpg" imagesrcset="assets/teaching/cikal-02-sm.jpg 800w, assets/teaching/cikal-02-lg.jpg 1600w" imagesizes="(min-width: 960px) 480px, 100vw" fetchpriority="high">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Qaidy Rasyid Hidayat | Building full-stack websites &amp; clean systems.">
+  <meta property="og:description" content="Building full-stack websites &amp; clean systems with Laravel, JavaScript, and Flutter. Portfolio of Qaidy Rasyid Hidayat, based in BSD City, Tangerang Selatan, Indonesia.">
+  <meta property="og:image" content="assets/projects/lk67.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Qaidy Rasyid Hidayat",
+    "jobTitle": "Full-Stack Developer",
+    "email": "mailto:qaidyidn@gmail.com",
+    "telephone": "+6285880675129",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "BSD City, Tangerang Selatan",
+      "addressRegion": "Banten",
+      "addressCountry": "ID"
+    },
+    "alumniOf": "SMK IDN Boarding School",
+    "knowsAbout": ["Laravel", "PHP", "JavaScript", "Flutter", "Dart", "Supabase", "MySQL", "Tailwind CSS"],
+    "sameAs": ["https://github.com/Qaidy", "https://www.linkedin.com/in/qaidy-rasyid-810633376/"]
+  }
+  </script>
 </head>
-<body>
-  <div id="top"></div>
+<body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top">
-        <img class="brand-mark" src="assets/icon.svg" alt="" width="28" height="28" fetchpriority="high">
-        <span class="brand-name">QAIDY</span>
-        <span class="brand-tag" aria-hidden="true">DEV</span>
-        <span class="sr-only">, Qaidy Rasyid Hidayat, back to top</span>
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="Qaidy Rasyid Hidayat, home">
+        <img src="assets/icon.svg" width="32" height="32" alt="">
+        <span>Qaidy</span>
       </a>
-
-      <nav class="desktop-nav" aria-label="Primary">
-        <a class="nav-link" href="#work" data-nav-link="work">Work</a>
-        <a class="nav-link" href="#experience" data-nav-link="experience">Experience</a>
-        <a class="nav-link" href="#skills" data-nav-link="skills">Skills</a>
-        <a class="nav-link" href="#faq" data-nav-link="faq">FAQ</a>
-        <span class="nav-actions">
-          <a class="nav-link" href="https://github.com/Qaidy" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
-          <a class="btn btn-sm btn-primary" href="#contact">Let's talk</a>
-        </span>
-      </nav>
-
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu">
-        <svg class="menu-icon icon-menu" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
-          <path d="M2.5 5.5h11M2.5 10.5h11"/>
-        </svg>
-        <svg class="menu-icon icon-close" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
-          <path d="m4 4 8 8M12 4l-8 8"/>
-        </svg>
-        <span class="menu-label">Menu</span>
-      </button>
-    </div>
-
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <nav class="container mobile-menu-inner" aria-label="Mobile">
-        <a class="mobile-nav-link" href="#work" data-nav-link="work">Work <span aria-hidden="true">→</span></a>
-        <a class="mobile-nav-link" href="#experience" data-nav-link="experience">Experience <span aria-hidden="true">→</span></a>
-        <a class="mobile-nav-link" href="#skills" data-nav-link="skills">Skills <span aria-hidden="true">→</span></a>
-        <a class="mobile-nav-link" href="#faq" data-nav-link="faq">FAQ <span aria-hidden="true">→</span></a>
-        <div class="mobile-menu-actions">
-          <a class="btn btn-primary" href="#contact">Let's talk</a>
-          <a class="btn btn-secondary" href="https://github.com/Qaidy" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
-          <a class="btn btn-secondary" href="assets/CV_Qaidy_Rasyid_Hidayat.pdf" download="CV_Qaidy_Rasyid_Hidayat.pdf">Download CV<span class="sr-only"> (PDF)</span></a>
-        </div>
-      </nav>
-    </div>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
+          <span>Menu</span>
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+            <path d="M2 5h14M2 13h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-small" href="assets/cv/Qaidy_Rasyid_Hidayat.pdf" download>Download CV</a>
+      </div>
+      <div class="mobile-nav" id="mobile-nav" hidden>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main-content" tabindex="-1">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="hero-kicker">Qaidy Rasyid Hidayat · Indonesia</p>
-            <h1 class="hero-title" id="hero-title">Building <span class="nowrap">full-stack</span> websites &amp; clean systems.</h1>
-            <p class="hero-desc">Hi, I'm Qaidy Rasyid Hidayat, a full-stack web and mobile developer from Indonesia. I build websites, Flutter apps, and Laravel backends.</p>
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="#work">
-                See the 18 projects
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M8 2.5v10M4 8.5l4 4 4-4"/>
-                </svg>
-              </a>
-              <a class="btn btn-secondary" href="assets/CV_Qaidy_Rasyid_Hidayat.pdf" download="CV_Qaidy_Rasyid_Hidayat.pdf">
-                Download CV
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                  <path d="M8 2.5v7.5M5 7.5 8 10.5l3-3M3 13h10"/>
-                </svg>
-                <span class="sr-only"> (PDF)</span>
-              </a>
-            </div>
+  <main id="main-content">
+    <section class="hero section" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-meta"><span>Qaidy Rasyid Hidayat</span><span>BSD City, Tangerang Selatan</span></p>
+          <h1 id="hero-title">
+            <span>Building</span>
+            <span>full-stack websites</span>
+            <span>&amp; clean systems.</span>
+          </h1>
+          <p class="hero-lead">
+            I am a Software Engineering student at SMK IDN Boarding School. I work with Laravel,
+            JavaScript, and Flutter.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">View repositories</a>
+            <a class="btn btn-secondary" href="assets/cv/Qaidy_Rasyid_Hidayat.pdf" download>Download CV (PDF)</a>
           </div>
-
-          <aside class="hero-aside" aria-label="Build stack and teaching overview">
-            <div class="build-board">
-              <div class="board-head">
-                <div class="board-id">
-                  <img src="assets/icon.svg" alt="" width="38" height="38">
-                  <div>
-                    <p class="board-label">Build stack</p>
-                    <p class="board-name">Qaidy Rasyid Hidayat</p>
-                  </div>
-                </div>
-                <span class="board-meta">03 layers</span>
-              </div>
-              <ol class="layer-list">
-                <li class="layer">
-                  <span class="layer-index" aria-hidden="true">01</span>
-                  <div>
-                    <p class="layer-title">Web systems</p>
-                    <p class="layer-desc">Laravel, PHP, Supabase, MySQL, Tailwind CSS</p>
-                  </div>
-                </li>
-                <li class="layer">
-                  <span class="layer-index" aria-hidden="true">02</span>
-                  <div>
-                    <p class="layer-title">Mobile apps</p>
-                    <p class="layer-desc">Flutter, Dart, REST APIs</p>
-                  </div>
-                </li>
-                <li class="layer">
-                  <span class="layer-index" aria-hidden="true">03</span>
-                  <div>
-                    <p class="layer-title">Teaching</p>
-                    <p class="layer-desc">IT Trainer at 3 schools, covering HTML, CSS, JavaScript, and PHP</p>
-                  </div>
-                </li>
-              </ol>
-              <p class="board-foot">Open to remote freelance projects and full-time roles.</p>
-            </div>
-
-            <a class="spotlight spotlight-teaching" href="#experience">
-              <span class="spotlight-kicker">IT Trainer · 3 schools</span>
-              <span class="spotlight-title">Teaching web development across Indonesia.</span>
-              <span class="spotlight-desc">HTML, CSS, JavaScript, and PHP for students in Bekasi, BSD City, and Yogyakarta.</span>
-              <span class="spotlight-cta">See the schools <span aria-hidden="true">↗</span></span>
-            </a>
-          </aside>
         </div>
 
-        <dl class="ledger reveal">
-          <div class="ledger-item">
-            <dt class="ledger-value">18</dt>
-            <dd class="ledger-label">Project repositories</dd>
+        <div class="hero-visual">
+          <figure class="hero-frame">
+            <img
+              src="assets/teaching/cikal-02-sm.jpg"
+              srcset="assets/teaching/cikal-02-sm.jpg 800w, assets/teaching/cikal-02-lg.jpg 1600w"
+              sizes="(min-width: 960px) 480px, 100vw"
+              width="800"
+              height="600"
+              alt="Qaidy standing among students working at desktop computers during a web development session at SMPIT Cikal Harapan."
+              fetchpriority="high"
+              decoding="async"
+            >
+          </figure>
+          <div class="hero-spotlight spotlight" role="group" aria-label="Full-stack skills">
+            <p class="spotlight-label">What I build</p>
+            <p class="spotlight-big">Full-stack <br>&amp; clean systems</p>
+            <ul class="spotlight-list">
+              <li><span>Web</span><span>Laravel, JavaScript</span></li>
+              <li><span>Mobile</span><span>Flutter, Dart</span></li>
+              <li><span>Backend</span><span>Supabase, MySQL</span></li>
+            </ul>
           </div>
-          <div class="ledger-item">
-            <dt class="ledger-value">3</dt>
-            <dd class="ledger-label">Schools, IT trainer</dd>
+        </div>
+      </div>
+
+      <div class="container">
+        <dl class="fact-strip" aria-label="Quick facts">
+          <div class="fact">
+            <dt>Project repositories on GitHub</dt>
+            <dd class="fact-value">18</dd>
           </div>
-          <div class="ledger-item">
-            <dt class="ledger-value">6</dt>
-            <dd class="ledger-label">Certifications</dd>
+          <div class="fact">
+            <dt>Certifications from Skilvul, Dicoding, and Udemy</dt>
+            <dd class="fact-value">6</dd>
           </div>
-          <div class="ledger-item">
-            <dt class="ledger-value">2</dt>
-            <dd class="ledger-label">Platforms, web &amp; mobile</dd>
+          <div class="fact fact-wide">
+            <dt>Software Engineering at SMK IDN Boarding School</dt>
+            <dd class="fact-value fact-value-text">2025 to present</dd>
           </div>
         </dl>
       </div>
@@ -639,1091 +136,365 @@
 
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="container">
-        <header class="section-head reveal">
-          <div>
-            <p class="section-meta">01 / Work</p>
-            <h2 class="section-title" id="work-title">Projects, straight from GitHub.</h2>
+        <div class="section-head section-head-split">
+          <h2 id="work-title">All repositories<br>from GitHub.</h2>
+          <div class="section-intro">
+            <p>
+              I have 18 project repositories. Search by name, language, or stack, then filter by
+              type. Each entry links to its GitHub source and live demo when one exists.
+            </p>
+            <a class="text-link" href="https://github.com/Qaidy?tab=repositories" target="_blank" rel="noopener noreferrer">
+              Browse repositories on GitHub<span class="sr-only"> (opens in new tab)</span>
+            </a>
           </div>
-          <p class="section-desc">An index of my 18 project repositories: mobile apps, full-stack systems, e-commerce, and web experiments. Filter the list, then open the source or the live demo where one exists.</p>
-        </header>
+        </div>
 
-        <div class="work-layout">
-          <div class="work-rail">
-            <div class="filter-group" role="group" aria-label="Filter projects by category">
-              <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">18</span></button>
-              <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web <span class="filter-count">9</span></button>
-              <button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false">Mobile <span class="filter-count">4</span></button>
-              <button class="filter-btn" type="button" data-filter="laravel" aria-pressed="false">Laravel <span class="filter-count">3</span></button>
-              <button class="filter-btn" type="button" data-filter="other" aria-pressed="false">Other <span class="filter-count">2</span></button>
+        <div class="directory" id="project-directory">
+          <div class="directory-controls">
+            <div class="field">
+              <label for="project-search">Search projects</label>
+              <input id="project-search" type="search" placeholder="Name, language, or stack" autocomplete="off" spellcheck="false">
             </div>
-            <p class="results-count" id="project-count" role="status">Showing all 18 projects</p>
-          </div>
-
-          <div>
-            <div class="project-grid" id="project-grid">
-              <article class="project-card" data-category="web">
-                <span class="project-index" aria-hidden="true">01</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">AyoRental</h3>
-                    <span class="project-lang">HTML</span>
-                  </div>
-                  <p class="project-desc">Web-based car rental platform with vehicle browsing, advanced filters, and real-time booking data.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Web App</li>
-                    <li class="tag">Supabase</li>
-                    <li class="tag">Tailwind</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/AyoRental" target="_blank" rel="noopener noreferrer" aria-label="AyoRental repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://qaidy.github.io/AyoRental/" target="_blank" rel="noopener noreferrer" aria-label="AyoRental live demo (opens in new tab)">Live demo <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="web">
-                <span class="project-index" aria-hidden="true">02</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">Blossom</h3>
-                    <span class="project-lang">HTML</span>
-                  </div>
-                  <p class="project-desc">E-commerce storefront with product browsing, cart, and a Stripe-ready checkout flow.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">E-Commerce</li>
-                    <li class="tag">Stripe</li>
-                    <li class="tag">Tailwind</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/Blossom" target="_blank" rel="noopener noreferrer" aria-label="Blossom repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://qaidy.github.io/Blossom/" target="_blank" rel="noopener noreferrer" aria-label="Blossom live demo (opens in new tab)">Live demo <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="web">
-                <span class="project-index" aria-hidden="true">03</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">vaultify</h3>
-                    <span class="project-lang">HTML</span>
-                  </div>
-                  <p class="project-desc">Personal finance dashboard for tracking wealth, expenses, and real-time financial insights.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Web App</li>
-                    <li class="tag">FinTech</li>
-                    <li class="tag">Dashboard</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/vaultify" target="_blank" rel="noopener noreferrer" aria-label="vaultify repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://qaidy.github.io/vaultify/" target="_blank" rel="noopener noreferrer" aria-label="vaultify live demo (opens in new tab)">Live demo <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="mobile">
-                <span class="project-index" aria-hidden="true">04</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">Singer-Explorer</h3>
-                    <span class="project-lang">Dart</span>
-                  </div>
-                  <p class="project-desc">Flutter app for discovering music artists, biographies, and their top hit tracks.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Mobile</li>
-                    <li class="tag">Flutter</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/Singer-Explorer" target="_blank" rel="noopener noreferrer" aria-label="Singer-Explorer repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://qaidy.github.io/Singer-Explorer/" target="_blank" rel="noopener noreferrer" aria-label="Singer-Explorer live demo (opens in new tab)">Live demo <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="web">
-                <span class="project-index" aria-hidden="true">05</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">codestash</h3>
-                    <span class="project-lang">HTML</span>
-                  </div>
-                  <p class="project-desc">Developer-focused snippet manager to save, organize, and quickly retrieve reusable code.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Dev Tool</li>
-                    <li class="tag">JavaScript</li>
-                    <li class="tag">Supabase</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/codestash" target="_blank" rel="noopener noreferrer" aria-label="codestash repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://qaidy.github.io/codestash/" target="_blank" rel="noopener noreferrer" aria-label="codestash live demo (opens in new tab)">Live demo <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="mobile">
-                <span class="project-index" aria-hidden="true">06</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">lk67</h3>
-                    <span class="project-lang">Dart</span>
-                  </div>
-                  <p class="project-desc">Dark, cinematic Flutter movie discovery app powered by TMDB, with trending feeds, search, watchlist, and detailed movie pages.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Mobile</li>
-                    <li class="tag">Flutter</li>
-                    <li class="tag">TMDB API</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/lk67" target="_blank" rel="noopener noreferrer" aria-label="lk67 repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://lk67.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="lk67 live demo (opens in new tab)">Live demo <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="mobile">
-                <span class="project-index" aria-hidden="true">07</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">pokemon-go-3</h3>
-                    <span class="project-lang">JavaScript</span>
-                  </div>
-                  <p class="project-desc">Pokémon GO Pokédex web app built with Flutter for the web, featuring stats, types, and evolution details.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Mobile</li>
-                    <li class="tag">Flutter Web</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/pokemon-go-3" target="_blank" rel="noopener noreferrer" aria-label="pokemon-go-3 repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://pokemon-go-3.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="pokemon-go-3 live demo (opens in new tab)">Live demo <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="mobile">
-                <span class="project-index" aria-hidden="true">08</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">JSONPlaceholder</h3>
-                    <span class="project-lang">Dart</span>
-                  </div>
-                  <p class="project-desc">Flutter school project consuming the JSONPlaceholder REST API across posts, comments, albums, users, photos, and todos.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Mobile</li>
-                    <li class="tag">Flutter</li>
-                    <li class="tag">REST API</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/JSONPlaceholder" target="_blank" rel="noopener noreferrer" aria-label="JSONPlaceholder repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://jsonplaceholder-snowy.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="JSONPlaceholder live demo (opens in new tab)">Live demo <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="laravel">
-                <span class="project-index" aria-hidden="true">09</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">E_Library</h3>
-                    <span class="project-lang">Blade</span>
-                  </div>
-                  <p class="project-desc">Laravel digital library system for managing books, categories, loans, and user roles.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Full-Stack</li>
-                    <li class="tag">Laravel</li>
-                    <li class="tag">MySQL</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/E_Library" target="_blank" rel="noopener noreferrer" aria-label="E_Library repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="laravel">
-                <span class="project-index" aria-hidden="true">10</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">NoteNest</h3>
-                    <span class="project-lang">Blade</span>
-                  </div>
-                  <p class="project-desc">Laravel note-taking application with tags, search, and per-user note management.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Full-Stack</li>
-                    <li class="tag">Laravel</li>
-                    <li class="tag">MySQL</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/NoteNest" target="_blank" rel="noopener noreferrer" aria-label="NoteNest repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="laravel">
-                <span class="project-index" aria-hidden="true">11</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">payroll_website</h3>
-                    <span class="project-lang">Blade</span>
-                  </div>
-                  <p class="project-desc">Laravel payroll management system covering employees, attendance, payroll runs, and role-based access.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Full-Stack</li>
-                    <li class="tag">Laravel</li>
-                    <li class="tag">MySQL</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/payroll_website" target="_blank" rel="noopener noreferrer" aria-label="payroll_website repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="web">
-                <span class="project-index" aria-hidden="true">12</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">EventKu</h3>
-                    <span class="project-lang">HTML</span>
-                  </div>
-                  <p class="project-desc">Event discovery platform landing site with event listings, categories, and detail pages built on Bootstrap.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Website</li>
-                    <li class="tag">Bootstrap</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/EventKu" target="_blank" rel="noopener noreferrer" aria-label="EventKu repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="web">
-                <span class="project-index" aria-hidden="true">13</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">E-Report-Web</h3>
-                    <span class="project-lang">HTML</span>
-                  </div>
-                  <p class="project-desc">IDN E-Report: web application for submitting, editing, and tracking reports with detailed report views.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Website</li>
-                    <li class="tag">JavaScript</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/E-Report-Web" target="_blank" rel="noopener noreferrer" aria-label="E-Report-Web repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="web">
-                <span class="project-index" aria-hidden="true">14</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">AETHER</h3>
-                    <span class="project-lang">HTML</span>
-                  </div>
-                  <p class="project-desc">Multi-page premium men's fashion storefront with product catalog, cart, checkout, and product detail pages.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Website</li>
-                    <li class="tag">E-Commerce</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/AETHER" target="_blank" rel="noopener noreferrer" aria-label="AETHER repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="web">
-                <span class="project-index" aria-hidden="true">15</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">Company-Profile</h3>
-                    <span class="project-lang">HTML</span>
-                  </div>
-                  <p class="project-desc">SyntaxLabs company profile website: responsive landing page built as a school project.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Website</li>
-                    <li class="tag">Bootstrap</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/Company-Profile" target="_blank" rel="noopener noreferrer" aria-label="Company-Profile repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="other">
-                <span class="project-index" aria-hidden="true">16</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">monochrome-quickshell-custom</h3>
-                    <span class="project-lang">QML</span>
-                  </div>
-                  <p class="project-desc">Personal CachyOS/Arch Hyprland dotfiles with a customized monochrome Quickshell bar, panels, and GTK theme.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Dotfiles</li>
-                    <li class="tag">Hyprland</li>
-                    <li class="tag">Linux</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/monochrome-quickshell-custom" target="_blank" rel="noopener noreferrer" aria-label="monochrome-quickshell-custom repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="other">
-                <span class="project-index" aria-hidden="true">17</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">dart-fundamental</h3>
-                    <span class="project-lang">Dart</span>
-                  </div>
-                  <p class="project-desc">Collection of Dart fundamentals exercises and practice programs.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Learning</li>
-                    <li class="tag">Dart</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/dart-fundamental" target="_blank" rel="noopener noreferrer" aria-label="dart-fundamental repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
-
-              <article class="project-card" data-category="web">
-                <span class="project-index" aria-hidden="true">18</span>
-                <div class="project-body">
-                  <div class="project-head">
-                    <h3 class="project-name">my-portfolio</h3>
-                    <span class="project-lang">HTML</span>
-                  </div>
-                  <p class="project-desc">This portfolio site: a dark, single-page profile built with vanilla HTML, CSS, and JavaScript.</p>
-                  <ul class="tag-list" aria-label="Project tags">
-                    <li class="tag">Website</li>
-                    <li class="tag">HTML/CSS/JS</li>
-                  </ul>
-                </div>
-                <div class="project-links">
-                  <a class="project-link" href="https://github.com/Qaidy/my-portfolio" target="_blank" rel="noopener noreferrer" aria-label="my-portfolio repository on GitHub (opens in new tab)">Repository <span aria-hidden="true">↗</span></a>
-                  <a class="project-link" href="https://qrhportfolio.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="my-portfolio live demo (opens in new tab)">Live demo <span aria-hidden="true">↗</span></a>
-                </div>
-              </article>
+            <div class="filters" role="group" aria-labelledby="filter-label">
+              <span class="filter-label" id="filter-label">Filter by type</span>
+              <div class="filter-row">
+                <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count" data-count="all"></span></button>
+                <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web <span class="filter-count" data-count="web"></span></button>
+                <button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false">Mobile <span class="filter-count" data-count="mobile"></span></button>
+                <button class="filter-btn" type="button" data-filter="laravel" aria-pressed="false">Laravel <span class="filter-count" data-count="laravel"></span></button>
+                <button class="filter-btn" type="button" data-filter="other" aria-pressed="false">Other <span class="filter-count" data-count="other"></span></button>
+              </div>
             </div>
-
-            <p class="empty-state" id="projects-empty" hidden>No projects in this category yet.</p>
           </div>
+
+          <p class="project-status" id="project-status" role="status" aria-live="polite">Loading repositories...</p>
+          <div class="project-list" id="project-list" aria-busy="true"></div>
+          <noscript>
+            <p class="noscript-note">
+              The searchable project index needs JavaScript. You can still
+              <a href="https://github.com/Qaidy?tab=repositories">browse all repositories on GitHub</a>.
+            </p>
+          </noscript>
         </div>
       </div>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <header class="section-head reveal">
+        <div class="section-head section-head-split">
+          <h2 id="experience-title">In front of<br>the classroom.</h2>
+          <div class="section-intro">
+            <p>
+              I work as an IT Trainer at three schools. I teach web development fundamentals,
+              front-end frameworks, and server-side basics. Every photo below comes from a real
+              session.
+            </p>
+          </div>
+        </div>
+
+        <article class="school school-split" aria-labelledby="persada-title">
+          <header class="school-copy">
+            <p class="school-index">01</p>
+            <h3 id="persada-title">SMPIT Persada Bhakti</h3>
+            <p class="school-meta">IT Trainer<span aria-hidden="true"> · </span><span class="sr-only">, </span>Bekasi</p>
+            <p class="school-desc">
+              Web development fundamentals with HTML, CSS, and JavaScript. Students built their
+              first responsive pages from scratch.
+            </p>
+          </header>
+          <div class="gallery" data-gallery data-school="SMPIT Persada Bhakti">
+            <figure class="gallery-figure">
+              <div class="gallery-stage">
+                <img
+                  class="gallery-main"
+                  src="assets/teaching/persada-01-sm.jpg"
+                  srcset="assets/teaching/persada-01-sm.jpg 800w, assets/teaching/persada-01-lg.jpg 1600w"
+                  sizes="(min-width: 960px) 700px, 100vw"
+                  width="800"
+                  height="1066"
+                  data-portrait="true"
+                  alt="Qaidy in a blue uniform helping a student at a desktop computer during a session at SMPIT Persada Bhakti."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="gallery-caption">SMPIT Persada Bhakti, photo 1 of 4</figcaption>
+            </figure>
+            <div class="gallery-thumbs" role="group" aria-label="SMPIT Persada Bhakti session photos">
+              <button class="gallery-thumb" type="button" aria-pressed="true" aria-label="Show photo 1 of 4 from SMPIT Persada Bhakti"
+                data-src="assets/teaching/persada-01-sm.jpg" data-srcset="assets/teaching/persada-01-sm.jpg 800w, assets/teaching/persada-01-lg.jpg 1600w" data-width="800" data-height="1066" data-portrait="true"
+                data-alt="Qaidy in a blue uniform helping a student at a desktop computer during a session at SMPIT Persada Bhakti.">
+                <img src="assets/teaching/persada-01-sm.jpg" width="800" height="1066" alt="" loading="lazy" decoding="async" data-portrait="true">
+              </button>
+              <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="Show photo 2 of 4 from SMPIT Persada Bhakti"
+                data-src="assets/teaching/persada-02-sm.jpg" data-srcset="assets/teaching/persada-02-sm.jpg 800w, assets/teaching/persada-02-lg.jpg 1600w" data-width="800" data-height="1066" data-portrait="true"
+                data-alt="Qaidy pointing to a diagram on a whiteboard while teaching at SMPIT Persada Bhakti.">
+                <img src="assets/teaching/persada-02-sm.jpg" width="800" height="1066" alt="" loading="lazy" decoding="async" data-portrait="true">
+              </button>
+              <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="Show photo 3 of 4 from SMPIT Persada Bhakti"
+                data-src="assets/teaching/persada-03-sm.jpg" data-srcset="assets/teaching/persada-03-sm.jpg 800w, assets/teaching/persada-03-lg.jpg 1600w" data-width="800" data-height="600" data-portrait="false"
+                data-alt="Students seated at desktop computers facing the front of a computer lab at SMPIT Persada Bhakti.">
+                <img src="assets/teaching/persada-03-sm.jpg" width="800" height="600" alt="" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="Show photo 4 of 4 from SMPIT Persada Bhakti"
+                data-src="assets/teaching/persada-04-sm.jpg" data-srcset="assets/teaching/persada-04-sm.jpg 800w, assets/teaching/persada-04-lg.jpg 1600w" data-width="800" data-height="1066" data-portrait="true"
+                data-alt="Qaidy standing beside a seated student at a computer during a session at SMPIT Persada Bhakti.">
+                <img src="assets/teaching/persada-04-sm.jpg" width="800" height="1066" alt="" loading="lazy" decoding="async" data-portrait="true">
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="school school-split school-media-left" aria-labelledby="cikal-title">
+          <header class="school-copy">
+            <p class="school-index">02</p>
+            <h3 id="cikal-title">SMPIT Cikal Harapan</h3>
+            <p class="school-meta">IT Trainer<span aria-hidden="true"> · </span><span class="sr-only">, </span>BSD City, Tangerang Selatan</p>
+            <p class="school-desc">
+              Project-based sessions with Tailwind CSS and Bootstrap, plus debugging help and code
+              review.
+            </p>
+          </header>
+          <div class="gallery" data-gallery data-school="SMPIT Cikal Harapan">
+            <figure class="gallery-figure">
+              <div class="gallery-stage">
+                <img
+                  class="gallery-main"
+                  src="assets/teaching/cikal-01-sm.jpg"
+                  srcset="assets/teaching/cikal-01-sm.jpg 800w, assets/teaching/cikal-01-lg.jpg 1600w"
+                  sizes="(min-width: 960px) 700px, 100vw"
+                  width="800"
+                  height="600"
+                  alt="Qaidy presenting a session agenda on a classroom display at SMPIT Cikal Harapan."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="gallery-caption">SMPIT Cikal Harapan, photo 1 of 4</figcaption>
+            </figure>
+            <div class="gallery-thumbs" role="group" aria-label="SMPIT Cikal Harapan session photos">
+              <button class="gallery-thumb" type="button" aria-pressed="true" aria-label="Show photo 1 of 4 from SMPIT Cikal Harapan"
+                data-src="assets/teaching/cikal-01-sm.jpg" data-srcset="assets/teaching/cikal-01-sm.jpg 800w, assets/teaching/cikal-01-lg.jpg 1600w" data-width="800" data-height="600" data-portrait="false"
+                data-alt="Qaidy presenting a session agenda on a classroom display at SMPIT Cikal Harapan.">
+                <img src="assets/teaching/cikal-01-sm.jpg" width="800" height="600" alt="" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="Show photo 2 of 4 from SMPIT Cikal Harapan"
+                data-src="assets/teaching/cikal-02-sm.jpg" data-srcset="assets/teaching/cikal-02-sm.jpg 800w, assets/teaching/cikal-02-lg.jpg 1600w" data-width="800" data-height="600" data-portrait="false"
+                data-alt="Qaidy standing among students working at desktop computers during a web development session at SMPIT Cikal Harapan.">
+                <img src="assets/teaching/cikal-02-sm.jpg" width="800" height="600" alt="" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="Show photo 3 of 4 from SMPIT Cikal Harapan"
+                data-src="assets/teaching/cikal-03-sm.jpg" data-srcset="assets/teaching/cikal-03-sm.jpg 800w, assets/teaching/cikal-03-lg.jpg 1600w" data-width="800" data-height="600" data-portrait="false"
+                data-alt="Students at desktop computers watching a projected slide while Qaidy teaches at SMPIT Cikal Harapan.">
+                <img src="assets/teaching/cikal-03-sm.jpg" width="800" height="600" alt="" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="Show photo 4 of 4 from SMPIT Cikal Harapan"
+                data-src="assets/teaching/cikal-04-sm.jpg" data-srcset="assets/teaching/cikal-04-sm.jpg 800w, assets/teaching/cikal-04-lg.jpg 1600w" data-width="800" data-height="600" data-portrait="false"
+                data-alt="Group photo of Qaidy and students in batik uniforms after a session at SMPIT Cikal Harapan.">
+                <img src="assets/teaching/cikal-04-sm.jpg" width="800" height="600" alt="" loading="lazy" decoding="async">
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="school school-wide" aria-labelledby="sman3-title">
+          <div class="school-wide-head">
+            <header class="school-copy">
+              <p class="school-index">03</p>
+              <h3 id="sman3-title">SMAN 3 Yogyakarta</h3>
+              <p class="school-meta">IT Trainer<span aria-hidden="true"> · </span><span class="sr-only">, </span>Yogyakarta</p>
+            </header>
+            <p class="school-desc school-desc-wide">
+              Hands-on HTML, CSS, JavaScript, and PHP sessions covering client-server logic and
+              database basics.
+            </p>
+          </div>
+          <div class="gallery" data-gallery data-school="SMAN 3 Yogyakarta">
+            <figure class="gallery-figure">
+              <div class="gallery-stage">
+                <img
+                  class="gallery-main"
+                  src="assets/teaching/sman3-01-sm.jpg"
+                  srcset="assets/teaching/sman3-01-sm.jpg 800w, assets/teaching/sman3-01-lg.jpg 1600w"
+                  sizes="(min-width: 1200px) 1135px, 100vw"
+                  width="800"
+                  height="600"
+                  alt="Qaidy with students at desktop computers in the SMAN 3 Yogyakarta computer lab."
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <figcaption class="gallery-caption">SMAN 3 Yogyakarta, photo 1 of 4</figcaption>
+            </figure>
+            <div class="gallery-thumbs" role="group" aria-label="SMAN 3 Yogyakarta session photos">
+              <button class="gallery-thumb" type="button" aria-pressed="true" aria-label="Show photo 1 of 4 from SMAN 3 Yogyakarta"
+                data-src="assets/teaching/sman3-01-sm.jpg" data-srcset="assets/teaching/sman3-01-sm.jpg 800w, assets/teaching/sman3-01-lg.jpg 1600w" data-width="800" data-height="600" data-portrait="false"
+                data-alt="Qaidy with students at desktop computers in the SMAN 3 Yogyakarta computer lab.">
+                <img src="assets/teaching/sman3-01-sm.jpg" width="800" height="600" alt="" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="Show photo 2 of 4 from SMAN 3 Yogyakarta"
+                data-src="assets/teaching/sman3-02-sm.jpg" data-srcset="assets/teaching/sman3-02-sm.jpg 800w, assets/teaching/sman3-02-lg.jpg 1600w" data-width="800" data-height="600" data-portrait="false"
+                data-alt="Qaidy reviewing a laptop with three students at SMAN 3 Yogyakarta.">
+                <img src="assets/teaching/sman3-02-sm.jpg" width="800" height="600" alt="" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="Show photo 3 of 4 from SMAN 3 Yogyakarta"
+                data-src="assets/teaching/sman3-03-sm.jpg" data-srcset="assets/teaching/sman3-03-sm.jpg 800w, assets/teaching/sman3-03-lg.jpg 1600w" data-width="800" data-height="600" data-portrait="false"
+                data-alt="Students working at rows of desktop computers during a session at SMAN 3 Yogyakarta.">
+                <img src="assets/teaching/sman3-03-sm.jpg" width="800" height="600" alt="" loading="lazy" decoding="async">
+              </button>
+              <button class="gallery-thumb" type="button" aria-pressed="false" aria-label="Show photo 4 of 4 from SMAN 3 Yogyakarta"
+                data-src="assets/teaching/sman3-04-sm.jpg" data-srcset="assets/teaching/sman3-04-sm.jpg 800w, assets/teaching/sman3-04-lg.jpg 1600w" data-width="800" data-height="1066" data-portrait="true"
+                data-alt="Qaidy leaning over to help a student at a computer desk at SMAN 3 Yogyakarta.">
+                <img src="assets/teaching/sman3-04-sm.jpg" width="800" height="1066" alt="" loading="lazy" decoding="async" data-portrait="true">
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-charcoal" id="certificates" aria-labelledby="certificates-title">
+      <div class="container credentials-grid">
+        <div class="credentials-copy">
+          <h2 id="certificates-title">Six certificates,<br><span class="soft">listed on my CV.</span></h2>
+          <p>
+            Coursework across web fundamentals, programming logic, Git, and PHP with MySQL. The
+            titles and issuers below match my CV.
+          </p>
+          <a class="text-link" href="https://www.linkedin.com/in/qaidy-rasyid-810633376/" target="_blank" rel="noopener noreferrer">
+            View LinkedIn profile<span class="sr-only"> (opens in new tab)</span>
+          </a>
+        </div>
+        <ol class="credential-list">
+          <li>
+            <span class="credential-index" aria-hidden="true">01</span>
+            <div>
+              <h3>HTML Dasar (Gold)</h3>
+              <p>Skilvul</p>
+            </div>
+          </li>
+          <li>
+            <span class="credential-index" aria-hidden="true">02</span>
+            <div>
+              <h3>CSS Dasar (Gold)</h3>
+              <p>Skilvul</p>
+            </div>
+          </li>
+          <li>
+            <span class="credential-index" aria-hidden="true">03</span>
+            <div>
+              <h3>Belajar Dasar Pemrograman Web</h3>
+              <p>Dicoding Indonesia</p>
+            </div>
+          </li>
+          <li>
+            <span class="credential-index" aria-hidden="true">04</span>
+            <div>
+              <h3>Pengenalan ke Logika Pemrograman (Programming Logic 101)</h3>
+              <p>Dicoding Indonesia</p>
+            </div>
+          </li>
+          <li>
+            <span class="credential-index" aria-hidden="true">05</span>
+            <div>
+              <h3>Belajar Dasar Git dengan GitHub</h3>
+              <p>Dicoding Indonesia</p>
+            </div>
+          </li>
+          <li>
+            <span class="credential-index" aria-hidden="true">06</span>
+            <div>
+              <h3>PHP with MySQL: Build Complete Forum with Admin Panel</h3>
+              <p>Udemy</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-toolkit" id="toolkit" aria-labelledby="toolkit-title">
+      <div class="container toolkit-grid">
+        <div>
+          <h2 id="toolkit-title">What I work with.</h2>
+        </div>
+        <dl class="toolkit-list">
           <div>
-            <p class="section-meta">02 / Experience</p>
-            <h2 class="section-title" id="experience-title">Experience and teaching.</h2>
+            <dt>Web</dt>
+            <dd>HTML, CSS, JavaScript, PHP, Laravel, Blade, Tailwind CSS, Bootstrap</dd>
           </div>
-          <p class="section-desc">Software Engineering (RPL) student at SMK IDN Boarding School, 2025 to present. I teach web development at three schools in Indonesia, covering HTML, CSS, JavaScript, PHP, and modern frameworks.</p>
-        </header>
-
-        <div class="experience-shell reveal">
-          <div class="tablist" role="tablist" aria-label="Schools where I teach">
-            <button class="tab-btn" type="button" role="tab" id="tab-persada" aria-selected="true" aria-controls="panel-persada" tabindex="0">SMPIT Persada Bhakti</button>
-            <button class="tab-btn" type="button" role="tab" id="tab-cikal" aria-selected="false" aria-controls="panel-cikal" tabindex="-1">SMPIT Cikal Harapan</button>
-            <button class="tab-btn" type="button" role="tab" id="tab-sman3" aria-selected="false" aria-controls="panel-sman3" tabindex="-1">SMAN 3 Yogyakarta</button>
-          </div>
-
-          <div class="tab-panel" id="panel-persada" role="tabpanel" aria-labelledby="tab-persada" tabindex="0">
-            <div class="tab-grid">
-              <div>
-                <p class="exp-role">IT Trainer</p>
-                <h3 class="exp-school">SMPIT Persada Bhakti</h3>
-                <p class="exp-location">Bekasi, Indonesia</p>
-                <ul class="exp-duties">
-                  <li>Taught web development fundamentals including HTML, CSS, and JavaScript.</li>
-                  <li>Guided students in building their first responsive web pages from scratch.</li>
-                  <li>Introduced modern front-end frameworks and clean development practices.</li>
-                </ul>
-              </div>
-              <div>
-                <p class="gallery-head">Documentation · 4 photos · select a photo to enlarge.</p>
-                <div class="gallery">
-                  <button type="button" class="photo-btn" data-full="assets/optimized/persada-01-lg.jpg" data-caption="SMPIT Persada Bhakti, IT Training Session 01" aria-label="Enlarge photo: Mentoring students at SMPIT Persada Bhakti">
-                    <img src="assets/optimized/persada-01-sm.jpg" alt="Mentoring students at SMPIT Persada Bhakti" width="800" height="1066" loading="lazy" decoding="async">
-                    <span class="photo-no" aria-hidden="true">01</span>
-                  </button>
-                  <button type="button" class="photo-btn" data-full="assets/optimized/persada-02-lg.jpg" data-caption="SMPIT Persada Bhakti, IT Training Session 02" aria-label="Enlarge photo: Classroom hands-on coding at SMPIT Persada Bhakti">
-                    <img src="assets/optimized/persada-02-sm.jpg" alt="Classroom hands-on coding at SMPIT Persada Bhakti" width="800" height="1066" loading="lazy" decoding="async">
-                    <span class="photo-no" aria-hidden="true">02</span>
-                  </button>
-                  <button type="button" class="photo-btn" data-full="assets/optimized/persada-03-lg.jpg" data-caption="SMPIT Persada Bhakti, IT Training Session 03" aria-label="Enlarge photo: Guiding project implementation at SMPIT Persada Bhakti">
-                    <img src="assets/optimized/persada-03-sm.jpg" alt="Guiding project implementation at SMPIT Persada Bhakti" width="800" height="600" loading="lazy" decoding="async">
-                    <span class="photo-no" aria-hidden="true">03</span>
-                  </button>
-                  <button type="button" class="photo-btn" data-full="assets/optimized/persada-04-lg.jpg" data-caption="SMPIT Persada Bhakti, IT Training Session 04" aria-label="Enlarge photo: Documentation with students at SMPIT Persada Bhakti">
-                    <img src="assets/optimized/persada-04-sm.jpg" alt="Documentation with students at SMPIT Persada Bhakti" width="800" height="1066" loading="lazy" decoding="async">
-                    <span class="photo-no" aria-hidden="true">04</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tab-panel" id="panel-cikal" role="tabpanel" aria-labelledby="tab-cikal" tabindex="0" hidden>
-            <div class="tab-grid">
-              <div>
-                <p class="exp-role">IT Trainer</p>
-                <h3 class="exp-school">SMPIT Cikal Harapan</h3>
-                <p class="exp-location">BSD City, Tangerang Selatan</p>
-                <ul class="exp-duties">
-                  <li>Conducted web development training sessions focused on real-world projects.</li>
-                  <li>Taught CSS frameworks including Tailwind CSS and Bootstrap.</li>
-                  <li>Mentored students through debugging sessions and project code reviews.</li>
-                </ul>
-              </div>
-              <div>
-                <p class="gallery-head">Documentation · 4 photos · select a photo to enlarge.</p>
-                <div class="gallery">
-                  <button type="button" class="photo-btn" data-full="assets/optimized/cikal-01-lg.jpg" data-caption="SMPIT Cikal Harapan, IT Training Session 01" aria-label="Enlarge photo: Web development workshop at SMPIT Cikal Harapan">
-                    <img src="assets/optimized/cikal-01-sm.jpg" alt="Web development workshop at SMPIT Cikal Harapan" width="800" height="600" loading="lazy" decoding="async">
-                    <span class="photo-no" aria-hidden="true">01</span>
-                  </button>
-                  <button type="button" class="photo-btn" data-full="assets/optimized/cikal-02-lg.jpg" data-caption="SMPIT Cikal Harapan, IT Training Session 02" aria-label="Enlarge photo: Students learning modern CSS at SMPIT Cikal Harapan">
-                    <img src="assets/optimized/cikal-02-sm.jpg" alt="Students learning modern CSS at SMPIT Cikal Harapan" width="800" height="600" loading="lazy" decoding="async">
-                    <span class="photo-no" aria-hidden="true">02</span>
-                  </button>
-                  <button type="button" class="photo-btn" data-full="assets/optimized/cikal-03-lg.jpg" data-caption="SMPIT Cikal Harapan, IT Training Session 03" aria-label="Enlarge photo: Project presentation at SMPIT Cikal Harapan">
-                    <img src="assets/optimized/cikal-03-sm.jpg" alt="Project presentation at SMPIT Cikal Harapan" width="800" height="600" loading="lazy" decoding="async">
-                    <span class="photo-no" aria-hidden="true">03</span>
-                  </button>
-                  <button type="button" class="photo-btn" data-full="assets/optimized/cikal-04-lg.jpg" data-caption="SMPIT Cikal Harapan, IT Training Session 04" aria-label="Enlarge photo: Documentation with class at SMPIT Cikal Harapan">
-                    <img src="assets/optimized/cikal-04-sm.jpg" alt="Documentation with class at SMPIT Cikal Harapan" width="800" height="600" loading="lazy" decoding="async">
-                    <span class="photo-no" aria-hidden="true">04</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="tab-panel" id="panel-sman3" role="tabpanel" aria-labelledby="tab-sman3" tabindex="0" hidden>
-            <div class="tab-grid">
-              <div>
-                <p class="exp-role">IT Trainer</p>
-                <h3 class="exp-school">SMAN 3 Yogyakarta</h3>
-                <p class="exp-location">Yogyakarta, Indonesia</p>
-                <ul class="exp-duties">
-                  <li>Delivered hands-on web development sessions covering HTML, CSS, JavaScript, and PHP.</li>
-                  <li>Assisted students in understanding client-server logic and database principles.</li>
-                  <li>Created structured curriculums tailored to varying technical skill levels.</li>
-                </ul>
-              </div>
-              <div>
-                <p class="gallery-head">Documentation · 4 photos · select a photo to enlarge.</p>
-                <div class="gallery">
-                  <button type="button" class="photo-btn" data-full="assets/optimized/sman3-01-lg.jpg" data-caption="SMAN 3 Yogyakarta, IT Training Session 01" aria-label="Enlarge photo: IT Training lecture at SMAN 3 Yogyakarta">
-                    <img src="assets/optimized/sman3-01-sm.jpg" alt="IT Training lecture at SMAN 3 Yogyakarta" width="800" height="600" loading="lazy" decoding="async">
-                    <span class="photo-no" aria-hidden="true">01</span>
-                  </button>
-                  <button type="button" class="photo-btn" data-full="assets/optimized/sman3-02-lg.jpg" data-caption="SMAN 3 Yogyakarta, IT Training Session 02" aria-label="Enlarge photo: Interactive programming lab at SMAN 3 Yogyakarta">
-                    <img src="assets/optimized/sman3-02-sm.jpg" alt="Interactive programming lab at SMAN 3 Yogyakarta" width="800" height="600" loading="lazy" decoding="async">
-                    <span class="photo-no" aria-hidden="true">02</span>
-                  </button>
-                  <button type="button" class="photo-btn" data-full="assets/optimized/sman3-03-lg.jpg" data-caption="SMAN 3 Yogyakarta, IT Training Session 03" aria-label="Enlarge photo: Mentoring students in lab at SMAN 3 Yogyakarta">
-                    <img src="assets/optimized/sman3-03-sm.jpg" alt="Mentoring students in lab at SMAN 3 Yogyakarta" width="800" height="600" loading="lazy" decoding="async">
-                    <span class="photo-no" aria-hidden="true">03</span>
-                  </button>
-                  <button type="button" class="photo-btn" data-full="assets/optimized/sman3-04-lg.jpg" data-caption="SMAN 3 Yogyakarta, IT Training Session 04" aria-label="Enlarge photo: Group photo with trainees at SMAN 3 Yogyakarta">
-                    <img src="assets/optimized/sman3-04-sm.jpg" alt="Group photo with trainees at SMAN 3 Yogyakarta" width="800" height="1066" loading="lazy" decoding="async">
-                    <span class="photo-no" aria-hidden="true">04</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="container">
-        <header class="section-head reveal">
           <div>
-            <p class="section-meta">03 / Skills</p>
-            <h2 class="section-title" id="skills-title">Technical skills and stack.</h2>
+            <dt>Mobile</dt>
+            <dd>Dart, Flutter</dd>
           </div>
-          <p class="section-desc">Tools I use across web and mobile projects, from interface styling and databases to version control.</p>
-        </header>
-
-        <div class="skills-grid reveal">
-          <div class="skill-col">
-            <div>
-              <h3 class="skill-group-title">Web interface</h3>
-              <ul class="skill-list">
-                <li class="skill-row"><span class="skill-name">HTML</span><span class="skill-type">Markup</span></li>
-                <li class="skill-row"><span class="skill-name">CSS</span><span class="skill-type">Styling</span></li>
-                <li class="skill-row"><span class="skill-name">Tailwind CSS</span><span class="skill-type">Styling</span></li>
-                <li class="skill-row"><span class="skill-name">Bootstrap</span><span class="skill-type">Styling</span></li>
-              </ul>
-            </div>
-            <div>
-              <h3 class="skill-group-title">Mobile</h3>
-              <ul class="skill-list">
-                <li class="skill-row"><span class="skill-name">Dart</span><span class="skill-type">Language</span></li>
-                <li class="skill-row"><span class="skill-name">Flutter</span><span class="skill-type">Mobile</span></li>
-              </ul>
-            </div>
-          </div>
-          <div class="skill-col">
-            <div>
-              <h3 class="skill-group-title">Backend and data</h3>
-              <ul class="skill-list">
-                <li class="skill-row"><span class="skill-name">JavaScript</span><span class="skill-type">Language</span></li>
-                <li class="skill-row"><span class="skill-name">PHP</span><span class="skill-type">Language</span></li>
-                <li class="skill-row"><span class="skill-name">Laravel</span><span class="skill-type">Framework</span></li>
-                <li class="skill-row"><span class="skill-name">Blade</span><span class="skill-type">Templating</span></li>
-                <li class="skill-row"><span class="skill-name">MySQL</span><span class="skill-type">Database</span></li>
-                <li class="skill-row"><span class="skill-name">Supabase</span><span class="skill-type">Cloud DB</span></li>
-              </ul>
-            </div>
-            <div>
-              <h3 class="skill-group-title">Workflow and deploy</h3>
-              <ul class="skill-list">
-                <li class="skill-row"><span class="skill-name">Git</span><span class="skill-type">VCS</span></li>
-                <li class="skill-row"><span class="skill-name">GitHub</span><span class="skill-type">Collaboration</span></li>
-                <li class="skill-row"><span class="skill-name">Vercel</span><span class="skill-type">Deployment</span></li>
-                <li class="skill-row"><span class="skill-name">GitHub Pages</span><span class="skill-type">Hosting</span></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="certifications" aria-labelledby="certs-title">
-      <div class="container">
-        <header class="section-head reveal">
           <div>
-            <p class="section-meta">04 / Credentials</p>
-            <h2 class="section-title" id="certs-title">Certifications and credentials.</h2>
+            <dt>Backend and database</dt>
+            <dd>Supabase, MySQL</dd>
           </div>
-          <p class="section-desc">Coursework and certifications listed on my CV, covering web fundamentals, programming logic, version control, and backend development.</p>
-        </header>
-
-        <div class="credentials-card reveal">
-          <div class="cert-grid">
-            <article class="cert-card">
-              <div class="cert-head">
-                <span class="cert-issuer">Skilvul</span>
-                <span class="cert-badge">Gold</span>
-              </div>
-              <h3 class="cert-title">HTML Dasar</h3>
-            </article>
-            <article class="cert-card">
-              <div class="cert-head">
-                <span class="cert-issuer">Skilvul</span>
-                <span class="cert-badge">Gold</span>
-              </div>
-              <h3 class="cert-title">CSS Dasar</h3>
-            </article>
-            <article class="cert-card">
-              <div class="cert-head">
-                <span class="cert-issuer">Dicoding Indonesia</span>
-              </div>
-              <h3 class="cert-title">Belajar Dasar Pemrograman Web</h3>
-            </article>
-            <article class="cert-card">
-              <div class="cert-head">
-                <span class="cert-issuer">Dicoding Indonesia</span>
-              </div>
-              <h3 class="cert-title">Pengenalan ke Logika Pemrograman (Programming Logic 101)</h3>
-            </article>
-            <article class="cert-card">
-              <div class="cert-head">
-                <span class="cert-issuer">Dicoding Indonesia</span>
-              </div>
-              <h3 class="cert-title">Belajar Dasar Git dengan GitHub</h3>
-            </article>
-            <article class="cert-card">
-              <div class="cert-head">
-                <span class="cert-issuer">Udemy</span>
-              </div>
-              <h3 class="cert-title">PHP with MySQL: Build Complete Forum with Admin Panel</h3>
-            </article>
+          <div>
+            <dt>Tools</dt>
+            <dd>Git, GitHub, Vercel, GitHub Pages</dd>
           </div>
-
-          <div class="certs-foot">
-            <span class="certs-count">6 credentials listed</span>
-            <a class="inline-link" href="https://www.linkedin.com/in/qaidy-rasyid-810633376/" target="_blank" rel="noopener noreferrer">LinkedIn profile <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
-          </div>
-        </div>
+        </dl>
       </div>
     </section>
 
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="container faq-layout">
-        <div class="faq-intro reveal">
-          <p class="section-meta">05 / FAQ</p>
-          <h2 class="section-title" id="faq-title">Questions about working together.</h2>
-          <p class="section-desc" style="margin-top:16px">Short answers on my stack, availability, and how to start a project.</p>
-        </div>
-
-        <div class="faq-list reveal">
-          <details class="faq-item" open>
-            <summary>
-              What is your core tech stack?
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              My core stack revolves around cross-platform mobile apps with Flutter &amp; Dart, combined with full-stack web applications using PHP, Laravel, Supabase, MySQL, and modern JavaScript/Tailwind CSS.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              Can you build both mobile and web applications?
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              Yes. I build cross-platform Android and iOS apps in Flutter, responsive web frontends, and Laravel backends.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              Are you available for freelance contracts or full-time roles?
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              Yes. I am open to remote freelance projects and full-time engineering roles.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              How do we get started on a project?
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              Reach out via WhatsApp or email with your idea or project scope. We'll agree on deliverables, architecture, timelines, and milestones before development starts.
-            </div>
-          </details>
-
-          <details class="faq-item">
-            <summary>
-              Can I view your code and commit history?
-              <span class="faq-icon" aria-hidden="true"></span>
-            </summary>
-            <div class="faq-answer">
-              All my open-source projects, source codes, and development patterns are publicly inspectable on my GitHub profile: <a class="inline-link" href="https://github.com/Qaidy" target="_blank" rel="noopener noreferrer">github.com/Qaidy<span class="sr-only"> (opens in new tab)</span></a>.
-            </div>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+    <section class="section section-contact" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div class="contact-grid">
-          <div class="spotlight contact-spotlight reveal">
-            <p class="section-meta">06 / Contact</p>
-            <h2 id="contact-title">Start a conversation.</h2>
-            <p class="contact-lead">Reach out on WhatsApp or email, or use the form to open a ready-to-send draft in your email app.</p>
-
-            <div class="contact-channels">
-              <div class="channel">
-                <h3 class="channel-label">WhatsApp</h3>
-                <p class="channel-value">+62 858-8067-5129</p>
-                <p class="channel-desc">Chat directly for quick questions.</p>
-                <div class="channel-actions">
-                  <a class="btn btn-sm btn-primary" href="https://wa.me/6285880675129?text=Hello%20Qaidy%2C%20I'm%20interested%20in%20working%20with%20you!" target="_blank" rel="noopener noreferrer">Open chat<span class="sr-only"> (opens in new tab)</span></a>
-                  <button class="btn btn-sm btn-secondary" type="button" data-copy="+6285880675129" data-copy-message="WhatsApp number copied" aria-label="Copy WhatsApp number">Copy</button>
-                </div>
-              </div>
-
-              <div class="channel">
-                <h3 class="channel-label">Email</h3>
-                <p class="channel-value">qaidyidn@gmail.com</p>
-                <p class="channel-desc">Send proposals, project details, or invitations.</p>
-                <div class="channel-actions">
-                  <a class="btn btn-sm btn-primary" href="mailto:qaidyidn@gmail.com?subject=Project%20Inquiry%20-%20Collaboration">Send email</a>
-                  <button class="btn btn-sm btn-secondary" type="button" data-copy="qaidyidn@gmail.com" data-copy-message="Email address copied" aria-label="Copy email address">Copy</button>
-                </div>
-              </div>
-            </div>
-
-            <p class="contact-profiles-label">Files and profiles</p>
-            <div class="contact-profiles">
-              <a class="contact-profile-link" href="assets/CV_Qaidy_Rasyid_Hidayat.pdf" target="_blank" rel="noopener noreferrer">CV (PDF) <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
-              <a class="contact-profile-link" href="https://github.com/Qaidy" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
-              <a class="contact-profile-link" href="https://www.linkedin.com/in/qaidy-rasyid-810633376/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
-              <a class="contact-profile-link" href="https://www.instagram.com/qaidyrsyd/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>
+        <div class="contact-spotlight spotlight">
+          <div class="contact-main">
+            <p class="spotlight-label">Contact</p>
+            <h2 id="contact-title">Have a project to build or a class to teach?</h2>
+            <p class="contact-lead">
+              Send a short note with what you need and when you need it. Reach me by email or
+              WhatsApp.
+            </p>
+            <div class="contact-actions">
+              <a class="btn btn-dark" href="mailto:qaidyidn@gmail.com?subject=Project%20inquiry">Email qaidyidn@gmail.com</a>
+              <a class="btn btn-dark-outline" href="https://wa.me/6285880675129?text=Hello%20Qaidy%2C%20I%20found%20your%20portfolio." target="_blank" rel="noopener noreferrer">
+                Chat on WhatsApp<span class="sr-only"> (opens in new tab)</span>
+              </a>
             </div>
           </div>
-
-          <div class="contact-form-card reveal">
-            <h3 class="contact-form-title">Send a message</h3>
-            <p class="contact-form-note">Share a short brief, then send it from your email app.</p>
-            <form id="inquiry-form" class="contact-form">
-              <div class="form-field">
-                <label class="form-label" for="inquiry-message">Message or project brief</label>
-                <textarea class="form-textarea" id="inquiry-message" name="message" rows="5" required aria-describedby="inquiry-hint" placeholder="Tell me about the project, role, or question."></textarea>
-              </div>
-              <p class="form-hint" id="inquiry-hint">This opens your email app with your message. Nothing is sent from this page.</p>
-              <button class="btn btn-primary" type="submit">Open email draft</button>
-            </form>
-          </div>
+          <dl class="contact-facts">
+            <div>
+              <dt>Based in</dt>
+              <dd>BSD City, Tangerang Selatan, Banten</dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd><a href="tel:+6285880675129">+62 858-8067-5129</a></dd>
+            </div>
+            <div>
+              <dt>Profiles</dt>
+              <dd>
+                <a href="https://github.com/Qaidy" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+                <span aria-hidden="true"> / </span><span class="sr-only"> and </span>
+                <a href="https://www.linkedin.com/in/qaidy-rasyid-810633376/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
+              </dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a class="footer-brand" href="#top">
-        <img src="assets/icon.svg" alt="" width="24" height="24">
-        Qaidy Rasyid Hidayat
-      </a>
-      <p class="footer-note">Full-stack web &amp; mobile developer · Indonesia</p>
-      <a class="footer-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="Qaidy Rasyid Hidayat, back to top">
+          <img src="assets/icon.svg" width="28" height="28" alt="">
+          <span>Qaidy Rasyid Hidayat</span>
+        </a>
+        <p>Building full-stack websites &amp; clean systems. BSD City, Tangerang Selatan.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/Qaidy" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in new tab)</span></a>
+        <a href="https://www.linkedin.com/in/qaidy-rasyid-810633376/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in new tab)</span></a>
+        <a href="mailto:qaidyidn@gmail.com">Email</a>
+        <a href="assets/cv/Qaidy_Rasyid_Hidayat.pdf" download>CV (PDF)</a>
+        <a href="#top">Back to top</a>
+      </nav>
     </div>
   </footer>
-
-  <div class="toast" id="toast" role="status"></div>
-
-  <dialog class="image-dialog" id="image-dialog" aria-labelledby="dialog-caption">
-    <div class="dialog-inner">
-      <button class="dialog-close" type="button" aria-label="Close image preview">
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false">
-          <path d="m4 4 8 8M12 4l-8 8"/>
-        </svg>
-      </button>
-      <img class="dialog-image" id="dialog-image" alt="" width="1600" height="1200" decoding="async">
-      <p class="dialog-caption" id="dialog-caption" hidden></p>
-    </div>
-  </dialog>
-
-  <script>
-    (() => {
-      'use strict';
-
-      const doc = document;
-      const root = doc.documentElement;
-
-      // Project filters
-      const filterButtons = Array.from(doc.querySelectorAll('.filter-btn'));
-      const projectCards = Array.from(doc.querySelectorAll('.project-card'));
-      const projectCount = doc.getElementById('project-count');
-      const emptyState = doc.getElementById('projects-empty');
-
-      function applyProjectFilter(filter) {
-        let visible = 0;
-
-        projectCards.forEach((card) => {
-          const show = filter === 'all' || card.dataset.category === filter;
-          card.hidden = !show;
-          if (show) visible += 1;
-        });
-
-        filterButtons.forEach((button) => {
-          button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
-        });
-
-        if (projectCount) {
-          projectCount.textContent = filter === 'all'
-            ? `Showing all ${projectCards.length} projects`
-            : `Showing ${visible} of ${projectCards.length} projects`;
-        }
-
-        if (emptyState) emptyState.hidden = visible !== 0;
-      }
-
-      filterButtons.forEach((button) => {
-        button.addEventListener('click', () => applyProjectFilter(button.dataset.filter));
-      });
-
-      // Experience tabs
-      const tabButtons = Array.from(doc.querySelectorAll('[role="tab"]'));
-
-      function activateTab(button, moveFocus) {
-        tabButtons.forEach((tab) => {
-          const selected = tab === button;
-          tab.setAttribute('aria-selected', String(selected));
-          tab.tabIndex = selected ? 0 : -1;
-
-          const panel = doc.getElementById(tab.getAttribute('aria-controls'));
-          if (panel) panel.hidden = !selected;
-        });
-
-        if (moveFocus) button.focus();
-      }
-
-      if (tabButtons.length) {
-        tabButtons.forEach((button, index) => {
-          button.addEventListener('click', () => activateTab(button, false));
-          button.addEventListener('keydown', (event) => {
-            let nextIndex = null;
-
-            if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-              nextIndex = (index + 1) % tabButtons.length;
-            } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-              nextIndex = (index - 1 + tabButtons.length) % tabButtons.length;
-            } else if (event.key === 'Home') {
-              nextIndex = 0;
-            } else if (event.key === 'End') {
-              nextIndex = tabButtons.length - 1;
-            }
-
-            if (nextIndex !== null) {
-              event.preventDefault();
-              activateTab(tabButtons[nextIndex], true);
-            }
-          });
-        });
-      }
-
-      // Mobile menu
-      const menuToggle = doc.querySelector('.menu-toggle');
-      const mobileMenu = doc.getElementById('mobile-menu');
-      const menuLabel = menuToggle ? menuToggle.querySelector('.menu-label') : null;
-      const mobileMenuLinks = mobileMenu ? Array.from(mobileMenu.querySelectorAll('a')) : [];
-      const desktopQuery = window.matchMedia('(min-width: 961px)');
-
-      function setMenu(open, options = {}) {
-        if (!menuToggle || !mobileMenu) return;
-
-        mobileMenu.hidden = !open;
-        menuToggle.setAttribute('aria-expanded', String(open));
-        menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-        if (menuLabel) menuLabel.textContent = open ? 'Close' : 'Menu';
-        doc.body.classList.toggle('menu-open', open);
-
-        if (!open && options.returnFocus) menuToggle.focus();
-      }
-
-      if (menuToggle && mobileMenu) {
-        menuToggle.addEventListener('click', () => {
-          const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-          setMenu(!isOpen);
-        });
-
-        mobileMenuLinks.forEach((link) => {
-          link.addEventListener('click', () => setMenu(false));
-        });
-
-        doc.addEventListener('click', (event) => {
-          if (menuToggle.getAttribute('aria-expanded') !== 'true') return;
-          if (menuToggle.contains(event.target)) return;
-          if (mobileMenu.contains(event.target) && event.target.closest('a, button')) return;
-          setMenu(false);
-        });
-
-        doc.addEventListener('keydown', (event) => {
-          if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
-            setMenu(false, { returnFocus: true });
-          }
-        });
-
-        const handleBreakpoint = (event) => {
-          if (event.matches) setMenu(false);
-        };
-
-        if (desktopQuery.addEventListener) desktopQuery.addEventListener('change', handleBreakpoint);
-        else if (desktopQuery.addListener) desktopQuery.addListener(handleBreakpoint);
-      }
-
-      // Active navigation link
-      const navLinks = Array.from(doc.querySelectorAll('[data-nav-link]'));
-      const sections = Array.from(doc.querySelectorAll('main section[id]'));
-
-      if ('IntersectionObserver' in window && navLinks.length && sections.length) {
-        const visibleSections = new Set();
-        const trackedOrder = ['work', 'experience', 'skills', 'faq', 'contact'];
-
-        const setActive = (id) => {
-          navLinks.forEach((link) => {
-            const active = link.dataset.navLink === id;
-            link.classList.toggle('is-active', active);
-            if (active) link.setAttribute('aria-current', 'location');
-            else link.removeAttribute('aria-current');
-          });
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) visibleSections.add(entry.target.id);
-            else visibleSections.delete(entry.target.id);
-          });
-
-          const current = trackedOrder.find((id) => visibleSections.has(id));
-          setActive(current === 'contact' || !current ? '' : current);
-        }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
-
-        sections.forEach((section) => observer.observe(section));
-      }
-
-      // Image dialog
-      const imageDialog = doc.getElementById('image-dialog');
-      const dialogImage = doc.getElementById('dialog-image');
-      const dialogCaption = doc.getElementById('dialog-caption');
-      const dialogClose = doc.querySelector('.dialog-close');
-
-      function openImageDialog(button) {
-        if (!imageDialog || !dialogImage || typeof imageDialog.showModal !== 'function') return;
-
-        const fullSrc = button.dataset.full;
-        const caption = button.dataset.caption || '';
-        if (!fullSrc) return;
-
-        const thumb = button.querySelector('img');
-        if (thumb) {
-          const thumbWidth = Number(thumb.getAttribute('width')) || 800;
-          const thumbHeight = Number(thumb.getAttribute('height')) || 600;
-          dialogImage.width = thumbWidth * 2;
-          dialogImage.height = thumbHeight * 2;
-        }
-
-        dialogImage.src = fullSrc;
-        dialogImage.alt = caption;
-        if (dialogCaption) {
-          dialogCaption.textContent = caption;
-          dialogCaption.hidden = !caption;
-        }
-
-        if (imageDialog.open) imageDialog.close();
-        imageDialog.showModal();
-        root.classList.add('has-dialog');
-      }
-
-      function closeImageDialog() {
-        if (imageDialog && imageDialog.open) imageDialog.close();
-      }
-
-      doc.querySelectorAll('.photo-btn').forEach((button) => {
-        button.addEventListener('click', () => openImageDialog(button));
-      });
-
-      if (imageDialog) {
-        if (dialogClose) dialogClose.addEventListener('click', closeImageDialog);
-
-        imageDialog.addEventListener('click', (event) => {
-          if (event.target === imageDialog) closeImageDialog();
-        });
-
-        imageDialog.addEventListener('close', () => {
-          root.classList.remove('has-dialog');
-          if (dialogImage) {
-            dialogImage.removeAttribute('src');
-            dialogImage.alt = '';
-          }
-          if (dialogCaption) {
-            dialogCaption.textContent = '';
-            dialogCaption.hidden = true;
-          }
-        });
-
-        if (dialogImage) {
-          dialogImage.addEventListener('load', () => {
-            if (dialogImage.naturalWidth && dialogImage.naturalHeight) {
-              dialogImage.width = dialogImage.naturalWidth;
-              dialogImage.height = dialogImage.naturalHeight;
-            }
-          });
-
-          dialogImage.addEventListener('error', () => {
-            if (!dialogImage.getAttribute('src')) return;
-            if (dialogCaption) {
-              dialogCaption.textContent = 'The image preview could not be loaded.';
-              dialogCaption.hidden = false;
-            }
-          });
-        }
-      }
-
-      // Toast and clipboard
-      const toast = doc.getElementById('toast');
-      let toastTimer;
-
-      function showToast(message) {
-        if (!toast) return;
-        toast.textContent = message;
-        toast.classList.add('is-visible');
-        window.clearTimeout(toastTimer);
-        toastTimer = window.setTimeout(() => {
-          toast.classList.remove('is-visible');
-        }, 2200);
-      }
-
-      function copyText(text, message) {
-        const fallback = () => {
-          const field = doc.createElement('textarea');
-          field.value = text;
-          field.setAttribute('readonly', '');
-          field.style.position = 'fixed';
-          field.style.opacity = '0';
-          doc.body.appendChild(field);
-          field.select();
-
-          let copied = false;
-          try {
-            copied = doc.execCommand('copy');
-          } catch (error) {
-            copied = false;
-          }
-          doc.body.removeChild(field);
-          showToast(copied ? message : 'Copy failed. Please copy the text manually.');
-        };
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(message)).catch(fallback);
-        } else {
-          fallback();
-        }
-      }
-
-      doc.querySelectorAll('[data-copy]').forEach((button) => {
-        button.addEventListener('click', () => {
-          const text = button.dataset.copy;
-          if (!text) return;
-          copyText(text, button.dataset.copyMessage || 'Copied');
-        });
-      });
-
-      // Inquiry form opens a prefilled email draft
-      const inquiryForm = doc.getElementById('inquiry-form');
-      if (inquiryForm) {
-        inquiryForm.addEventListener('submit', (event) => {
-          event.preventDefault();
-          const field = doc.getElementById('inquiry-message');
-          if (!field) return;
-
-          const message = field.value.trim();
-          if (!message) {
-            field.value = '';
-            field.reportValidity();
-            return;
-          }
-
-          const subject = encodeURIComponent('Project inquiry');
-          const body = encodeURIComponent(message);
-          window.location.href = `mailto:qaidyidn@gmail.com?subject=${subject}&body=${body}`;
-          showToast('Opening your email app');
-        });
-      }
-
-      // Scroll reveal motion, skipped when reduced motion is requested
-      const revealItems = Array.from(doc.querySelectorAll('.reveal'));
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (revealItems.length && 'IntersectionObserver' in window && !reducedMotion) {
-        root.classList.add('has-reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
-            revealObserver.unobserve(entry.target);
-          });
-        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
-
-        revealItems.forEach((item) => revealObserver.observe(item));
-      } else {
-        revealItems.forEach((item) => item.classList.add('is-visible'));
-      }
-    })();
-  </script>
 </body>
 </html>

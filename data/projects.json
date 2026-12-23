@@ -1,0 +1,182 @@
+[
+  {
+    "id": "lk67",
+    "name": "LK67",
+    "category": "mobile",
+    "language": "Dart",
+    "tags": ["Flutter", "Dart", "TMDB API", "flutter_bloc"],
+    "description": "A dark, cinematic Flutter movie app powered by TMDB. Browse trending and now-playing films, search movies and actors, and keep a personal watchlist.",
+    "repo": "https://github.com/Qaidy/lk67",
+    "demo": "https://lk67.vercel.app"
+  },
+  {
+    "id": "ayorental",
+    "name": "AyoRental",
+    "category": "web",
+    "language": "HTML",
+    "tags": ["JavaScript", "Tailwind CSS", "Supabase"],
+    "description": "A car marketplace and rental web app with a filterable catalog, Supabase auth, saved cars, seller listings, and financing applications.",
+    "repo": "https://github.com/Qaidy/AyoRental",
+    "demo": "https://qaidy.github.io/AyoRental/"
+  },
+  {
+    "id": "blossom",
+    "name": "Blossom",
+    "category": "web",
+    "language": "HTML",
+    "tags": ["JavaScript", "Tailwind CSS", "Supabase"],
+    "description": "A fashion storefront with an editorial layout, product browsing, cart, wishlist, profile editing, and a Supabase admin dashboard.",
+    "repo": "https://github.com/Qaidy/Blossom",
+    "demo": "https://qaidy.github.io/Blossom/"
+  },
+  {
+    "id": "vaultify",
+    "name": "Vaultify",
+    "category": "web",
+    "language": "HTML",
+    "tags": ["JavaScript", "Tailwind CSS", "Supabase", "Charts"],
+    "description": "A personal finance tracker with Supabase auth, income and expense records, live currency conversion, and interactive charts.",
+    "repo": "https://github.com/Qaidy/vaultify",
+    "demo": "https://qaidy.github.io/vaultify/"
+  },
+  {
+    "id": "singer-explorer",
+    "name": "Singer Explorer",
+    "category": "mobile",
+    "language": "Dart",
+    "tags": ["Flutter", "Dart", "Flutter Web"],
+    "description": "A Flutter artist encyclopedia with biographies, popular songs, favorites, and a web demo on GitHub Pages.",
+    "repo": "https://github.com/Qaidy/Singer-Explorer",
+    "demo": "https://qaidy.github.io/Singer-Explorer/"
+  },
+  {
+    "id": "codestash",
+    "name": "CodeStash",
+    "category": "web",
+    "language": "HTML",
+    "tags": ["JavaScript", "Tailwind CSS", "Supabase", "Prism.js"],
+    "description": "A newspaper-styled code snippet manager with live search, 14+ languages, Prism highlighting, Supabase auth, and a moderation desk.",
+    "repo": "https://github.com/Qaidy/codestash",
+    "demo": "https://qaidy.github.io/codestash/"
+  },
+  {
+    "id": "pokemon-go-3",
+    "name": "Pokemon GO Pokédex",
+    "category": "mobile",
+    "language": "JavaScript",
+    "tags": ["Flutter Web", "Dart"],
+    "description": "A Flutter web Pokédex school project covering Pokémon types, abilities, stats, height, weight, and evolutions.",
+    "repo": "https://github.com/Qaidy/pokemon-go-3",
+    "demo": "https://pokemon-go-3.vercel.app/"
+  },
+  {
+    "id": "jsonplaceholder",
+    "name": "JSONPlaceholder App",
+    "category": "mobile",
+    "language": "Dart",
+    "tags": ["Flutter", "Dart", "REST API"],
+    "description": "A Flutter app consuming the JSONPlaceholder REST API across six endpoints: posts, comments, albums, users, photos, and todos.",
+    "repo": "https://github.com/Qaidy/JSONPlaceholder",
+    "demo": "https://jsonplaceholder-snowy.vercel.app"
+  },
+  {
+    "id": "e-library",
+    "name": "E-Library",
+    "category": "laravel",
+    "language": "Blade",
+    "tags": ["Laravel", "Blade", "MySQL"],
+    "description": "A Laravel and Blade library management web app for books, categories, loans, and user roles.",
+    "repo": "https://github.com/Qaidy/E_Library",
+    "demo": null
+  },
+  {
+    "id": "notenest",
+    "name": "NoteNest",
+    "category": "laravel",
+    "language": "Blade",
+    "tags": ["Laravel", "Blade", "MySQL"],
+    "description": "A Laravel and Blade note-taking app with tags, search, and per-user note management.",
+    "repo": "https://github.com/Qaidy/NoteNest",
+    "demo": null
+  },
+  {
+    "id": "payroll-website",
+    "name": "Payroll Website",
+    "category": "laravel",
+    "language": "Blade",
+    "tags": ["Laravel", "Blade", "MySQL", "Fork"],
+    "description": "A Laravel and Blade payroll management app with employee records, attendance, and payroll calculation. Forked from 12ATIF/payrol_latif.",
+    "repo": "https://github.com/Qaidy/payroll_website",
+    "demo": null
+  },
+  {
+    "id": "eventku",
+    "name": "EventKu",
+    "category": "web",
+    "language": "HTML",
+    "tags": ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    "description": "An event platform with event listings, category search, detail pages, and event creation, built with Bootstrap 5.",
+    "repo": "https://github.com/Qaidy/EventKu",
+    "demo": null
+  },
+  {
+    "id": "e-report-web",
+    "name": "E-Report Web",
+    "category": "web",
+    "language": "HTML",
+    "tags": ["HTML", "CSS", "JavaScript"],
+    "description": "IDN E-Report, a web app for submitting, editing, and tracking reports with detailed report views.",
+    "repo": "https://github.com/Qaidy/E-Report-Web",
+    "demo": null
+  },
+  {
+    "id": "aether",
+    "name": "AETHER",
+    "category": "web",
+    "language": "HTML",
+    "tags": ["HTML", "CSS", "JavaScript"],
+    "description": "A multi-page men's fashion storefront with a product catalog, cart, checkout, and product detail pages.",
+    "repo": "https://github.com/Qaidy/AETHER",
+    "demo": null
+  },
+  {
+    "id": "company-profile",
+    "name": "Company Profile",
+    "category": "web",
+    "language": "HTML",
+    "tags": ["HTML", "CSS", "Bootstrap"],
+    "description": "SyntaxLabs company profile landing page for a digital transformation company, built with Bootstrap 5.",
+    "repo": "https://github.com/Qaidy/Company-Profile",
+    "demo": null
+  },
+  {
+    "id": "monochrome-quickshell-custom",
+    "name": "Monochrome Quickshell",
+    "category": "other",
+    "language": "QML",
+    "tags": ["QML", "Hyprland", "Linux", "Dotfiles"],
+    "description": "Personal CachyOS/Arch Hyprland dotfiles with a customized monochrome Quickshell bar, panels, and GTK theme. Based on Zeibytes/monochrome-quickshell.",
+    "repo": "https://github.com/Qaidy/monochrome-quickshell-custom",
+    "demo": null
+  },
+  {
+    "id": "dart-fundamental",
+    "name": "Dart Fundamental",
+    "category": "other",
+    "language": "Dart",
+    "tags": ["Dart", "Learning"],
+    "description": "A collection of Dart fundamentals exercises and practice programs.",
+    "repo": "https://github.com/Qaidy/dart-fundamental",
+    "demo": null
+  },
+  {
+    "id": "my-portfolio",
+    "name": "Previous Portfolio",
+    "category": "web",
+    "language": "Python",
+    "tags": ["Portfolio site", "Vercel"],
+    "description": "My previous portfolio website, still live on Vercel.",
+    "repo": "https://github.com/Qaidy/my-portfolio",
+    "demo": "https://qrhportfolio.vercel.app"
+  }
+]
